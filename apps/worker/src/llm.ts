@@ -116,7 +116,7 @@ export async function chat(cfg: LlmConfig, body: { messages: ChatMessage[]; tool
       authorization: `Bearer ${cfg.apiKey}`,
       "content-type": "application/json",
       "x-title": "Airloft",
-      "http-referer": process.env.WEB_APP_URL || "https://github.com/ptakkakh/airlock",
+      "http-referer": process.env.WEB_APP_URL || "https://github.com/ptakkakh/airloft",
     },
     body: JSON.stringify({
       model: cfg.model,

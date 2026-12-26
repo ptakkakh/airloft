@@ -16,7 +16,7 @@ import { CLUSTER, IS_TEST } from "@/lib/config";
 import { COINGECKO_URL } from "@airloft/shared";
 import s from "./landing.module.css";
 
-const REPO_URL = "https://github.com/ptakkakh/airlock";
+const REPO_URL = "https://github.com/ptakkakh/airloft";
 const artwork = ["/landing/daylight.webp", "/landing/puffs.webp", "/landing/keeper.webp"];
 
 function useLandingReady() {

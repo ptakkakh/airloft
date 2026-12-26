@@ -177,7 +177,7 @@ The LLM writes at most one sentence of explanation. Any number in it that is not
 Requires Node 22+ (tested on 26) and pnpm 11. For a local chain: Linux or WSL with the Solana CLI (Agave) and Anchor 1.2. Devnet needs neither.
 
 ```bash
-git clone https://github.com/ptakkakh/airlock && cd airlock
+git clone https://github.com/ptakkakh/airloft && cd airloft
 pnpm install
 cp .env.example .env              # every key is optional for a first run
 pnpm build

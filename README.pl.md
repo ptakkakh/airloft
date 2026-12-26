@@ -177,7 +177,7 @@ Model pisze najwyżej jedno zdanie wyjaśnienia. Każda liczba w nim, której ni
 Wymaga Node 22+ (testowane na 26) i pnpm 11. Lokalny łańcuch: Linux albo WSL z Solana CLI (Agave) i Anchorem 1.2. Devnet nie potrzebuje żadnego z nich.
 
 ```bash
-git clone https://github.com/ptakkakh/airlock && cd airlock
+git clone https://github.com/ptakkakh/airloft && cd airloft
 pnpm install
 pnpm verify:evidence              # sprawdź sumy SHA-256 zapisanych decyzji
 cp .env.example .env              # na pierwsze uruchomienie każdy klucz jest opcjonalny
