@@ -36,7 +36,7 @@ A normal crypto transfer is final the moment you sign it. Airlock adds the pause
 
 - **Your wallet stays yours.** You keep using Phantom. Airlock protects the transfers you start in Airlock, and nothing else.
 - **You see the check before you sign,** and the reasons behind every decision after.
-- **You decide whom to trust.** Everyone you send to lands on your recipients list. Trust an address once a transfer has arrived there and later sends go straight away, up to a daily limit you choose. Block one and Airlock won't send to it. An address that imitates one you know stops you before you sign.
+- **You decide whom to trust.** Everyone you send to lands on your recipients list. You can trust an address after two transfers, sent at least a day apart, have arrived there. If you turn on instant sends, trusted addresses get paid straight away, up to one daily limit for all of them. Block one and Airlock won't send to it. An address that imitates one you know stops you before you sign.
 - **The agent cannot take the money.** The program lets it change the delivery time within your limits or return the money to you. It has no way to send it anywhere else.
 
 > [!WARNING]
@@ -234,7 +234,7 @@ See [`.env.example`](.env.example). The important ones:
 
 - A fresh address used once and silent until release is invisible to data. Only time (the maximum wait), contact continuity and one-tap cancel protect.
 - Scams paid into an exchange deposit address are recognised as an exchange account and never auto-refunded.
-- A send to an address you trust is a plain wallet transfer: it can't be cancelled. The recipients list is stored only in your browser.
+- An instant send to an address you trust is a plain wallet transfer: it can't be cancelled. Instant sends are off by default. The recipients list is stored only in your browser.
 - No Token-2022 tokens and no NFTs. While a send waits, its value in dollars moves with the token's price (except for dollar coins).
 - Thresholds are starting values, not calibrated on labelled fraud data. The rules are public, so a careful scammer can avoid an automatic return (keep a balance, sweep slowly). The hold, the explanation and cancel remain.
 - No labels such as "scam" are ever written on-chain, only a decision and an evidence hash.

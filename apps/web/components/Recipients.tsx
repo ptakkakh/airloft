@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useWallet } from "@solana/wallet-adapter-react";
 import type { FlightDto, RecipientStatus, RecipientView } from "@airlock/shared";
 import { MotionDialog, Reveal } from "@/components/Motion";
 import { RecipientCheckCard, useRecipientCheck } from "@/components/RecipientCheck";
@@ -54,20 +55,44 @@ export function RecipientRow({ r, onPick }: { r: RecipientView; onPick: () => vo
   );
 }
 
-/** "Trust this person?" asks once, in the page, and says what trust costs. */
-export function TrustQuestion({ r, limitUsd, onYes, onNo }: { r: RecipientView; limitUsd: number; onYes: () => void; onNo: () => void }) {
+/** This address copies the ends of another one the sender knows. Nothing goes on until they confirm they see it. */
+export function Lookalike({ address, twin, list, ack, onAck, agree }: { address: string; twin: string; list: Recipients; ack: boolean; onAck: (yes: boolean) => void; agree: Key }) {
   const { t } = useT();
+  const { publicKey } = useWallet();
+  const name = list.find(twin)?.name || (twin === publicKey?.toBase58() ? t("walletBal") : short(twin, 6));
+  return (
+    <div className="lookalike" role="alert">
+      <strong>{t("lookalikeTitle").replace("{name}", name)}</strong>
+      <p>{t("lookalikeBody")}</p>
+      <FullAddress address={address} unlike={twin} />
+      <label className="lookalike__ack"><input type="checkbox" checked={ack} onChange={(e) => onAck(e.target.checked)} /><span>{t(agree)}</span></label>
+    </div>
+  );
+}
+
+/** "Trust this person?" asks once, in the page, and says what trust costs. */
+export function TrustQuestion({ r, list, onYes, onNo }: { r: RecipientView; list: Recipients; onYes: () => void; onNo: () => void }) {
+  const { t } = useT();
+  const [ack, setAck] = useState(false);
+  const { limitUsd } = list.book, twin = list.twinOf(r.address);
   return (
     <div className="trust-ask" role="alertdialog" aria-labelledby="trust-q">
       <p id="trust-q">{limitUsd > 0 ? t("trustQuestion").replace("{limit}", `$${limitUsd}`) : t("trustQuestionOff")}</p>
-      <FullAddress address={r.address} />
+      {twin ? <Lookalike address={r.address} twin={twin} list={list} ack={ack} onAck={setAck} agree="lookalikeTrust" /> : <FullAddress address={r.address} />}
       <div className="row" style={{ gap: 10 }}>
-        <button className="btn btn--primary grow" autoFocus onClick={onYes}>{t("trustYes")}</button>
+        <button className="btn btn--primary grow" autoFocus={!twin} disabled={!!twin && !ack} onClick={onYes}>{t("trustYes")}</button>
         <button className="btn btn--soft" onClick={onNo}>{t("trustNo")}</button>
       </div>
     </div>
   );
 }
+
+/** What the status means for the next transfer, in one sentence. */
+export const statusMeaning = (r: RecipientView | undefined, limitUsd: number): Key =>
+  r?.status === "trusted" ? (limitUsd > 0 ? "meansTrusted" : "meansTrustedOff")
+    : r?.status === "blocked" ? "meansBlocked"
+    : r?.status === "known" ? (r.earned ? "meansKnown" : "meansKnownSoon")
+    : "meansNew";
 
 /** Everything about one recipient: whose address it is, your history with it, what the agent sees, what you decided. */
 export function RecipientSheet({ r, list, onClose }: { r: RecipientView | null; list: Recipients; onClose: () => void }) {
@@ -94,6 +119,7 @@ function Person({ r, list, onClose }: { r: RecipientView; list: Recipients; onCl
   const did = (ok: boolean) => { setFailed(!ok); if (ok) { haptic("light"); sound("select"); } else sound("error"); return ok; };
   const rename = () => { if (name.trim() !== r.name) did(list.save(r.address, { name })); };
   const history = r.arrived + r.cameBack + r.instant > 0;
+  const canTrust = r.status === "known" && r.earned;
 
   return (
     <div className="person-sheet">
@@ -115,13 +141,13 @@ function Person({ r, list, onClose }: { r: RecipientView; list: Recipients; onCl
       </dl>
 
       {asking ? (
-        <TrustQuestion r={r} limitUsd={list.book.limitUsd} onNo={() => setAsking(false)} onYes={() => { if (did(list.trust(r.address, "trusted"))) setAsking(false); }} />
+        <TrustQuestion r={r} list={list} onNo={() => setAsking(false)} onYes={() => { if (did(list.trust(r.address, "trusted"))) setAsking(false); }} />
       ) : (
         <>
-          <p className="person-sheet__meaning">{t(r.status === "trusted" ? "meansTrusted" : r.status === "blocked" ? "meansBlocked" : r.status === "known" ? "meansKnown" : "meansNew")}</p>
+          <p className="person-sheet__meaning">{t(statusMeaning(r, list.book.limitUsd))}</p>
           <div className="person-sheet__actions">
-            {r.status === "known" && <button className="btn btn--primary" onClick={() => setAsking(true)}>{t("trustThis")}</button>}
-            {r.status !== "blocked" && <Link className={`btn ${r.status === "known" ? "btn--soft" : "btn--primary"}`} href={`/app/send?to=${r.address}`} onClick={rename}>{t("send")}</Link>}
+            {canTrust && <button className="btn btn--primary" onClick={() => setAsking(true)}>{t("trustThis")}</button>}
+            {r.status !== "blocked" && <Link className={`btn ${canTrust ? "btn--soft" : "btn--primary"}`} href={`/app/send?to=${r.address}`} onClick={rename}>{t("send")}</Link>}
             {r.status === "trusted" && <button className="btn btn--soft" onClick={() => did(list.trust(r.address, "none"))}>{t("untrust")}</button>}
             {r.status === "blocked"
               ? <button className="btn btn--soft" onClick={() => did(list.trust(r.address, "none"))}>{t("unblock")}</button>
@@ -145,8 +171,9 @@ export function AfterTransfer({ f, list }: { f: FlightDto; list: Recipients }) {
   const [asking, setAsking] = useState(false);
   const r = list.find(f.recipient);
   if (!r || f.isSelf || r.status === "trusted" || r.status === "blocked") return null;
-  if (f.status === "landed" && r.status === "known") return asking
-    ? <TrustQuestion r={r} limitUsd={list.book.limitUsd} onNo={() => setAsking(false)} onYes={() => { if (list.trust(r.address, "trusted")) { haptic("success"); sound("success"); setAsking(false); } else sound("error"); }} />
+  // trust changes nothing while instant sends are off, so there is nothing to offer then
+  if (f.status === "landed" && r.status === "known" && r.earned && list.book.limitUsd > 0) return asking
+    ? <TrustQuestion r={r} list={list} onNo={() => setAsking(false)} onYes={() => { if (list.trust(r.address, "trusted")) { haptic("success"); sound("success"); setAsking(false); } else sound("error"); }} />
     : (
       <div className="after-transfer">
         <span>{t("nextTimeInstant")}</span>

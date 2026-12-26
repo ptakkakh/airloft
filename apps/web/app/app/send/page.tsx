@@ -14,9 +14,9 @@ import { Del, Plane, Tower } from "@/components/icons";
 import { explainError, spendable, useAirlockActions, useHangar, MIN_SOL_SEND } from "@/lib/chain";
 import { AssetTabs, useAssetChoice } from "@/components/AssetPicker";
 import { RecipientCheckCard, isWarning, useRecipientCheck } from "@/components/RecipientCheck";
-import { FullAddress, RecipientRow, StatusWord } from "@/components/Recipients";
+import { FullAddress, Lookalike, RecipientRow, StatusWord, statusMeaning } from "@/components/Recipients";
 import { useRecipients } from "@/lib/recipients";
-import { cleanLabel, isNativeMint, lookalikeOf, sendRoute, transferDetailsMessage, type RecipientView, type SendRoute } from "@airlock/shared";
+import { cleanLabel, isNativeMint, sendRoute, transferDetailsMessage, type RecipientView, type SendRoute } from "@airlock/shared";
 import { useT, type Key } from "@/lib/i18n";
 import { isStable, short } from "@/lib/format";
 import { chainNow } from "@/lib/clock";
@@ -96,10 +96,8 @@ function Flow({ home, mint, wanted }: { home: boolean; mint: string | null; want
   const fromWallet = home ? 0 : Math.max(0, val - inVault);
   const person = home ? undefined : list.find(recipient);
   const blocked = person?.status === "blocked";
-  // compared with addresses the sender really uses; the wallet's own address is a favourite of scammers too
-  const twin = !home && validTo && person?.status !== "trusted"
-    ? lookalikeOf(recipient, [...list.people.filter((p) => p.address !== recipient && p.status !== "blocked").map((p) => p.address), publicKey?.toBase58() ?? ""]) : null;
-  const twinName = twin && (list.find(twin)?.name || (twin === publicKey?.toBase58() ? t("walletBal") : short(twin, 6)));
+  // for a trusted address this was asked, and answered, when trust was given
+  const twin = !home && validTo && person?.status !== "trusted" ? list.twinOf(recipient) : null;
   const toOk = validTo && !contactErr && !blocked && (!twin || ack === recipient);
   const choose = (p: RecipientView) => { setTo(p.address); setLabel(p.name); setKind(p.kind); setContact(""); setHold(false); };
   // "Send" on the Recipients screen names the recipient. Only addresses already on the list are taken from a link.
@@ -119,7 +117,7 @@ function Flow({ home, mint, wanted }: { home: boolean; mint: string | null; want
   const route: SendRoute = sendRoute({
     status: person?.status ?? "new",
     amountUsd: stable ? val : usdValue,
-    usedUsd: list.usedUsd(recipient), limitUsd: list.book.limitUsd,
+    usedUsd: list.usedUsd(), limitUsd: list.book.limitUsd,
     inWallet: !!asset && val <= spendable(asset) + 1e-9,
     warned: isWarning(check),
   });
@@ -288,17 +286,10 @@ function Flow({ home, mint, wanted }: { home: boolean; mint: string | null; want
               setTo(e.target.value); setHold(false);
             }} autoComplete="off" spellCheck={false} aria-invalid={blocked || !!twin} aria-describedby="to-status" />
             <div id="to-status" role="status">
-              {validTo && !twin && <div className="address-status"><StatusWord status={person?.status ?? "new"} /><span>{t(blocked ? "blockedCant" : person?.status === "trusted" ? "meansTrusted" : person?.status === "known" ? "meansKnown" : "meansNew")}</span></div>}
+              {validTo && !twin && <div className="address-status"><StatusWord status={person?.status ?? "new"} /><span>{t(blocked ? "blockedCant" : statusMeaning(person, list.book.limitUsd))}</span></div>}
             </div>
           </div>
-          <Reveal>{twin && (
-            <div className="lookalike" role="alert">
-              <strong>{t("lookalikeTitle").replace("{name}", twinName ?? "")}</strong>
-              <p>{t("lookalikeBody")}</p>
-              <FullAddress address={recipient} unlike={twin} />
-              <label className="lookalike__ack"><input type="checkbox" checked={ack === recipient} onChange={(e) => setAck(e.target.checked ? recipient : null)} /><span>{t("lookalikeAck")}</span></label>
-            </div>
-          )}</Reveal>
+          <Reveal>{twin && <Lookalike address={recipient} twin={twin} list={list} ack={ack === recipient} onAck={(yes) => setAck(yes ? recipient : null)} agree="lookalikeAck" />}</Reveal>
           <div className="field">
             <label htmlFor="label">{t("label")}</label>
             <input id="label" className="input" placeholder={t("labelPh")} value={label} onChange={(e) => setLabel(e.target.value)} />

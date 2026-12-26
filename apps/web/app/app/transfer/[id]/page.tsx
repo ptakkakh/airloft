@@ -29,8 +29,16 @@ export default function FlightPage({ params }: { params: Promise<{ id: string }>
   const { publicKey } = useWallet();
   const actions = useAirlockActions();
   const [f, setF] = useState<FlightDto | null>(null);
-  // this one transfer is history enough: whether it arrived decides if trust may be offered
-  const list = useRecipients(useMemo(() => (f ? [f] : []), [f]));
+  // trust may be offered only after more than this one transfer, so the owner's other ones are read once it lands
+  const [others, setOthers] = useState<FlightDto[]>([]);
+  const list = useRecipients(useMemo(() => (f ? [f, ...others.filter((o) => o.pending !== f.pending)] : []), [f, others]));
+  const landedOwner = f?.status === "landed" && publicKey?.toBase58() === f.owner ? f.owner : null;
+  useEffect(() => {
+    if (!landedOwner) return;
+    let current = true;
+    api.flights(landedOwner).then((all) => { if (current) setOthers(all); }, () => { /* unknown history: trust is simply not offered */ });
+    return () => { current = false; };
+  }, [landedOwner]);
   const [radio, setRadio] = useState<RadioLine[]>([]);
   const [online, setOnline] = useState(true);
   const [busy, setBusy] = useState<null | "back" | "recheck">(null);

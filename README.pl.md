@@ -36,7 +36,7 @@ Zwykły przelew krypto jest ostateczny w chwili podpisu. Airlock dodaje przerwę
 
 - **Portfel zostaje Twój.** Nadal używasz Phantoma. Airlock chroni przelewy rozpoczęte w Airlock i nic poza nimi.
 - **Wynik sprawdzenia widzisz przed podpisem,** a powody każdej decyzji także po nim.
-- **Ty decydujesz, komu ufasz.** Każdy, komu wysyłasz, trafia na listę odbiorców. Gdy przelew dotrze, możesz zaufać adresowi i kolejne pójdą od razu, do dziennego limitu, który wybierzesz. Na zablokowany adres Airlock nic nie wyśle. Adres udający znajomy zatrzyma Cię przed podpisem.
+- **Ty decydujesz, komu ufasz.** Każdy, komu wysyłasz, trafia na listę odbiorców. Adresowi możesz zaufać, gdy dotrą tam dwa przelewy wysłane w odstępie co najmniej doby. Jeśli włączysz przelewy od razu, zaufani dostaną pieniądze bez czekania, do jednego dziennego limitu dla wszystkich. Na zablokowany adres Airlock nic nie wyśle. Adres udający znajomy zatrzyma Cię przed podpisem.
 - **Agent nie może zabrać pieniędzy.** Program pozwala mu zmienić czas doręczenia w Twoich limitach albo oddać pieniądze Tobie. Nie ma jak wysłać ich nigdzie indziej.
 
 > [!WARNING]
@@ -193,7 +193,7 @@ W sieci testowej lista portfeli ma portfel testowy, a **Testowe USDC** woła fau
 
 - Świeży adres użyty raz i milczący do doręczenia jest dla danych niewidoczny. Chronią wtedy tylko czas (maksimum), ciągłość kontaktu i cofnięcie jednym stuknięciem.
 - Oszustwa z wpłatą na adres depozytowy giełdy są rozpoznawane jako konto giełdy i nigdy nie są zwracane automatycznie.
-- Przelew na zaufany adres to zwykły przelew z portfela: nie da się go cofnąć. Lista odbiorców jest zapisana tylko w Twojej przeglądarce.
+- Przelew od razu na zaufany adres to zwykły przelew z portfela: nie da się go cofnąć. Na start takie przelewy są wyłączone. Lista odbiorców jest zapisana tylko w Twojej przeglądarce.
 - Bez tokenów Token-2022 i bez NFT. W czasie oczekiwania wartość przelewu w dolarach zmienia się razem z ceną tokena (poza dolarowymi monetami).
 - Progi to wartości startowe, nieskalibrowane na oznaczonych danych o oszustwach. Reguły są publiczne, więc ostrożny oszust może uniknąć automatycznego zwrotu. Wstrzymanie, wyjaśnienie i cofnięcie zostają.
 - Na Solanie nigdy nie trafiają etykiety typu „oszustwo”, tylko decyzja i hash dowodów.

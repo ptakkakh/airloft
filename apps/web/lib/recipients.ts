@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import {
-  emptyBook, instantUsedUsd, listRecipients, parseBook, recordInstant, removeRecipient, saveRecipient, setTrust,
+  emptyBook, instantUsedUsd, listRecipients, lookalikeOf, parseBook, recordInstant, removeRecipient, saveRecipient, setTrust,
   type FlightDto, type InstantSend, type RecipientBook, type RecipientView, type Trust,
 } from "@airlock/shared";
 import { CLUSTER } from "./config";
@@ -37,7 +37,10 @@ export interface Recipients {
   book: RecipientBook;
   people: RecipientView[];
   find: (address: string) => RecipientView | undefined;
-  usedUsd: (address: string) => number;
+  /** sent without waiting in the last 24 hours, to everyone trusted together */
+  usedUsd: () => number;
+  /** the address this one imitates: somebody on the list who is not blocked, or the wallet itself */
+  twinOf: (address: string) => string | null;
   /** Every change returns false when the browser refused to store it. */
   save: (address: string, change: { name?: string; kind?: 0 | 1 }) => boolean;
   trust: (address: string, trust: Trust) => boolean;
@@ -50,6 +53,7 @@ const NO_FLIGHTS: FlightDto[] = [];
 
 export function useRecipients(flights: FlightDto[] = NO_FLIGHTS): Recipients {
   const { publicKey } = useWallet();
+  const own = publicKey?.toBase58() ?? null;
   const key = publicKey ? `airlock.recipients.${CLUSTER}.${publicKey.toBase58()}` : null;
   const book = useSyncExternalStore(subscribe, () => (key ? read(key) : NONE), () => NONE);
   const people = useMemo(() => listRecipients(book, flights), [book, flights]);
@@ -65,16 +69,18 @@ export function useRecipients(flights: FlightDto[] = NO_FLIGHTS): Recipients {
     const find = (address: string) => people.find((p) => p.address === address);
     return {
       book, people, find,
-      usedUsd: (address) => instantUsedUsd(book, address, now()),
+      usedUsd: () => instantUsedUsd(book, now()),
+      // the wallet's own address counts too: scammers like to copy it
+      twinOf: (address) => lookalikeOf(address, [...people.filter((p) => p.address !== address && p.status !== "blocked").map((p) => p.address), ...(own ? [own] : [])]),
       save: (address, change) => update((b) => saveRecipient(b, address, change, now())),
       trust: (address, trust) => {
         const p = find(address);
         // keep the name known from the history, so the entry reads the same once it is saved
-        return update((b) => setTrust(p?.name ? saveRecipient(b, address, { name: p.name, kind: p.kind }, now()) : b, address, trust, p?.arrived ?? 0, now()));
+        return update((b) => setTrust(p?.name ? saveRecipient(b, address, { name: p.name, kind: p.kind }, now()) : b, address, trust, p?.earned ?? false, now()));
       },
       remove: (address) => update((b) => removeRecipient(b, address)),
       setLimit: (limitUsd) => update((b) => ({ ...b, limitUsd })),
       recordInstant: (send) => update((b) => recordInstant(b, { ...send, ts: now() })),
     };
-  }, [book, people, update]);
+  }, [book, people, own, update]);
 }
