@@ -1,4 +1,4 @@
-//! Airlock — a send to a stranger waits in a PDA escrow. An agent may only
+//! Airloft — a send to a stranger waits in a PDA escrow. An agent may only
 //! shorten the wait down to the owner's floor, extend it up to the owner's max,
 //! or return the money to the owner. It can never send it anywhere else.
 //!
@@ -31,7 +31,7 @@ pub const MAX_WINDOW: i64 = 7 * 24 * 3600;
 pub const LANE_NONCE_BASE: u64 = 1 << 48;
 
 #[program]
-pub mod airlock {
+pub mod airloft {
     use super::*;
 
     /// Create the owner's vault. Settings are immutable afterwards (a change = a new vault);

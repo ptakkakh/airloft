@@ -2,7 +2,7 @@
 // mint gets its decimals from the chain and, on mainnet, its name from CoinGecko. Cached in memory and SQLite.
 
 import { PublicKey, type ParsedAccountData } from "@solana/web3.js";
-import { knownToken, mainnetMintOf, tokenInfo, type TokenInfo } from "@airlock/shared";
+import { knownToken, mainnetMintOf, tokenInfo, type TokenInfo } from "@airloft/shared";
 import { CLUSTER, COINGECKO_API_KEY, DATA_SOURCE } from "./env.js";
 import { assetInfo } from "./heliusSource.js";
 import { conn } from "./chain.js";

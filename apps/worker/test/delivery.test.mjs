@@ -22,7 +22,7 @@ before(async () => {
   R = await import("../dist/runtime.js"); R.installFetch();
   DB = await import("../dist/db.js"); N = await import("../dist/notify.js"); H = await import("../dist/health.js");
   A = await import("../dist/agent.js"); L = await import("../dist/listener.js"); C = await import("../dist/crank.js"); API = await import("../dist/api.js");
-  shared = await import("@airlock/shared");
+  shared = await import("@airloft/shared");
   N.setNotifySink(async (b) => { told.push(b); });
   mock.timers.enable({ apis: ["Date"], now: T0 * 1000 });
 });

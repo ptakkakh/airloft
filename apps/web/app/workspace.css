@@ -504,7 +504,7 @@
 .workspace .numpad button:hover { background:var(--hover); color:var(--ink); }
 .workspace .numpad button:active { background:var(--track); }
 
-/* one balance: what came back to Airlock, and plain wallet transfers in the activity list */
+/* one balance: what came back to Airloft, and plain wallet transfers in the activity list */
 .workspace .wallet-sum.parked { gap:10px; flex-wrap:wrap; }
 .workspace .wallet-sum.parked a { color:var(--ink); font-weight:650; text-decoration:underline; text-underline-offset:4px; }
 .workspace .faucet-note { margin:10px 0 0; font-size:14px; color:var(--text-2); }

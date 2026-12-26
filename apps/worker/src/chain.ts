@@ -1,7 +1,7 @@
 // Cluster connection + helpers to read Pending accounts and send agent / crank transactions.
 
 import { Connection, PublicKey, Transaction, type Keypair, type TransactionInstruction } from "@solana/web3.js";
-import { AIRLOCK_ERRORS, decodePending, decodeVault, fromUnits, isPendingAccount, toHex, type FlightDto, type PendingAccount, type TokenInfo } from "@airlock/shared";
+import { AIRLOFT_ERRORS, decodePending, decodeVault, fromUnits, isPendingAccount, toHex, type FlightDto, type PendingAccount, type TokenInfo } from "@airloft/shared";
 import { AGENT, PROGRAM_ID, RPC_URL, RPC_WS_URL } from "./env.js";
 import { kv } from "./db.js";
 import { pause } from "./runtime.js";
@@ -79,9 +79,9 @@ export async function chainNow(): Promise<number> {
 export function explainTxError(e: unknown): string {
   const s = String((e as any)?.message ?? e);
   const m = /custom program error: 0x([0-9a-f]+)/i.exec(s);
-  if (m) return AIRLOCK_ERRORS[parseInt(m[1]!, 16)] ?? s;
+  if (m) return AIRLOFT_ERRORS[parseInt(m[1]!, 16)] ?? s;
   const c = /"Custom":\s*(\d+)/.exec(s);
-  if (c) return AIRLOCK_ERRORS[Number(c[1])] ?? s;
+  if (c) return AIRLOFT_ERRORS[Number(c[1])] ?? s;
   if (/no record of a prior credit/i.test(s)) return "fee payer has no SOL";
   const one = s.replace(/\s+/g, " ").replace(/ Catch the `SendTransactionError`.*$/, "").trim();
   return one.length > 240 ? one.slice(0, 240) + "…" : one;

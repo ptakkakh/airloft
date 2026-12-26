@@ -156,9 +156,9 @@ async function tracked(real: FetchFn, input: Parameters<FetchFn>[0], init?: Para
 
 /** Route every global fetch through the invocation counter / journal. Idempotent. */
 export function installFetch(): void {
-  const g = globalThis as unknown as { fetch: FetchFn; __airlockFetch?: boolean };
-  if (g.__airlockFetch) return;
+  const g = globalThis as unknown as { fetch: FetchFn; __airloftFetch?: boolean };
+  if (g.__airloftFetch) return;
   const real = g.fetch.bind(globalThis) as FetchFn;
   g.fetch = ((input: Parameters<FetchFn>[0], init?: Parameters<FetchFn>[1]) => tracked(real, input, init)) as FetchFn;
-  g.__airlockFetch = true;
+  g.__airloftFetch = true;
 }

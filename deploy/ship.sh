@@ -5,7 +5,7 @@
 set -euo pipefail
 TARGET="${1:?usage: ship.sh user@host [public-hostname]}"
 HOSTNAME_ARG="${2:-}"
-DIR=airlock
+DIR=airloft
 
 git diff --quiet HEAD -- apps packages deploy || echo "note: uncommitted changes are not shipped (git archive HEAD)"
 git archive --format=tar HEAD | ssh "$TARGET" "mkdir -p $DIR && tar -x -C $DIR"
@@ -17,6 +17,6 @@ ssh "$TARGET" "chmod 600 $DIR/.env $DIR/keys/*.json"
 if [ -n "$HOSTNAME_ARG" ]; then
   ssh -t "$TARGET" "cd $DIR && sudo bash deploy/setup.sh '$HOSTNAME_ARG'"
 else
-  ssh "$TARGET" "cd $DIR && corepack pnpm install --frozen-lockfile --filter @airlock/worker... --filter @airlock/bot... && corepack pnpm --filter @airlock/shared --filter @airlock/worker --filter @airlock/bot build && sudo systemctl restart airlock-worker airlock-bot"
+  ssh "$TARGET" "cd $DIR && corepack pnpm install --frozen-lockfile --filter @airloft/worker... --filter @airloft/bot... && corepack pnpm --filter @airloft/shared --filter @airloft/worker --filter @airloft/bot build && sudo systemctl restart airloft-worker airloft-bot"
 fi
 echo "Shipped to $TARGET"

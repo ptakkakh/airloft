@@ -1,5 +1,5 @@
 // Pure parts of the bot: message formatting per decision/lang, button selection, secret check, /notify handling.
-// run: pnpm --filter @airlock/bot test   (compiles to dist/ first)
+// run: pnpm --filter @airloft/bot test   (compiles to dist/ first)
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -9,7 +9,7 @@ const S = await import("../dist/server.js");
 const P = "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU";
 const R = "9fQaZ5h3m1Yy9T1nq3x8rS7c2VwK4eLpDdA6bGHJkLmN";
 const NOW = 1_800_000_000;
-const HTTP = "http://localhost:3000", HTTPS = "https://airlock.example";
+const HTTP = "http://localhost:3000", HTTPS = "https://airloft.example";
 const base = { type: "decision", pending: P, owner: R, recipient: R, amount: 400, headline: "Arrives early · A person with an ordinary history · R2", hypothesis: "H1_person_with_history", tx: "sig", releaseTs: NOW + 3600 };
 
 test("decision message: status line from DECISION_COPY in the chat language, amount, short recipient", () => {
@@ -67,20 +67,20 @@ test("buttons: always plain links (never a Mini App), none for private hosts; ca
   const [view, cancel] = F.decisionButtons({ pending: P, decision: "extend_max", tx: null }, "pl", HTTPS).inline_keyboard[0];
   assert.deepEqual(view, { text: "Zobacz przelew", url: `${HTTPS}/app/transfer/${P}` });
   assert.deepEqual(cancel, { text: "Cofnij przelew", url: `${HTTPS}/app/transfer/${P}?cancel=1` });
-  const PUBLIC_HTTP = "http://airlock.example";
+  const PUBLIC_HTTP = "http://airloft.example";
   const [v2] = F.decisionButtons({ pending: P, decision: "max", tx: "s" }, "pl", PUBLIC_HTTP + "/").inline_keyboard[0];
   assert.deepEqual(v2, { text: "Zobacz przelew", url: `${PUBLIC_HTTP}/app/transfer/${P}` });
   // Telegram answers 400 "Wrong HTTP URL" for localhost/LAN buttons, so the message goes out without them
   assert.deepEqual(F.decisionButtons({ pending: P, decision: "max", tx: "s" }, "pl", HTTP).inline_keyboard, []);
   assert.deepEqual(F.openAppKeyboard("en", "http://192.168.1.20:3000").inline_keyboard, []);
-  assert.deepEqual(F.openAppKeyboard("pl", HTTPS).inline_keyboard[0][0], { text: "Otwórz Airlock", url: `${HTTPS}/app` });
-  assert.deepEqual(F.openAppKeyboard("en", PUBLIC_HTTP).inline_keyboard[0][0], { text: "Open Airlock", url: `${PUBLIC_HTTP}/app` });
+  assert.deepEqual(F.openAppKeyboard("pl", HTTPS).inline_keyboard[0][0], { text: "Otwórz Airloft", url: `${HTTPS}/app` });
+  assert.deepEqual(F.openAppKeyboard("en", PUBLIC_HTTP).inline_keyboard[0][0], { text: "Open Airloft", url: `${PUBLIC_HTTP}/app` });
 });
 
 test("landed / returned / cancelled messages", () => {
   const n = { pending: P, owner: R, recipient: R, amount: 25 };
   assert.equal(F.formatStatus({ ...n, type: "landed" }, "pl", HTTP).text, "✓ <b>Dotarł</b>\n25 USDC → 9fQa…kLmN\nOdbiorca ma pieniądze");
-  assert.equal(F.formatStatus({ ...n, type: "returned" }, "en", HTTP).text, "↩ <b>Came back to you</b>\n25 USDC → 9fQa…kLmN\nBack in Airlock");
+  assert.equal(F.formatStatus({ ...n, type: "returned" }, "en", HTTP).text, "↩ <b>Came back to you</b>\n25 USDC → 9fQa…kLmN\nBack in Airloft");
   assert.match(F.formatStatus({ ...n, type: "cancelled" }, "pl", HTTP).text, /^↩ <b>Cofnięty przez nadawcę<\/b>/);
   assert.equal(F.formatNotify({ ...n, type: "weird" }, "pl", HTTP), null);
 });
@@ -149,14 +149,14 @@ test("amounts carry the token they were sent in", () => {
   assert.match(F.formatStatus(n, "en", "https://x").text, /2\.5 JUP → 9fQa…kLmN/);
 });
 
-test("a payment to a protected address: noticed, and later back in the wallet, not in Airlock", () => {
+test("a payment to a protected address: noticed, and later back in the wallet, not in Airloft", () => {
   const n = { type: "started", pending: "Pend111", owner: "Own111", recipient: "Reci1111111111pient", amount: 0.1, symbol: "SOL", label: "Ania <3", releaseTs: 1200 };
-  const m = F.formatNotify(n, "pl", "https://airlock.test", 0);
+  const m = F.formatNotify(n, "pl", "https://airloft.test", 0);
   assert.match(m.text, /Mam Twój przelew/); assert.match(m.text, /0,1 SOL → Ania &lt;3/); assert.match(m.text, /20 min/);
-  assert.deepEqual(m.reply_markup.inline_keyboard[0].map((b) => b.url), ["https://airlock.test/app/transfer/Pend111", "https://airlock.test/app/transfer/Pend111?cancel=1"]);
+  assert.deepEqual(m.reply_markup.inline_keyboard[0].map((b) => b.url), ["https://airloft.test/app/transfer/Pend111", "https://airloft.test/app/transfer/Pend111?cancel=1"]);
   for (const type of ["returned", "cancelled"]) {
-    assert.match(F.formatNotify({ ...n, type, fromLane: true }, "pl", "https://airlock.test").text, /w Twoim portfelu/);
-    assert.match(F.formatNotify({ ...n, type }, "pl", "https://airlock.test").text, /w Airlock/);
+    assert.match(F.formatNotify({ ...n, type, fromLane: true }, "pl", "https://airloft.test").text, /w Twoim portfelu/);
+    assert.match(F.formatNotify({ ...n, type }, "pl", "https://airloft.test").text, /w Airloft/);
   }
 });
 

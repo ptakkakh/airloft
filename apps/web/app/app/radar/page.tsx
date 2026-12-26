@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { HYPOTHESIS_COPY, type Hypothesis } from "@airlock/shared";
+import { HYPOTHESIS_COPY, type Hypothesis } from "@airloft/shared";
 import { TopBar } from "@/components/Shell";
 import { Attribution } from "@/components/Brand";
 import { Skeleton } from "@/components/Skeleton";

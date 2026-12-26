@@ -3,7 +3,7 @@
 //  - Node: fire-and-forget POST to the bot process (apps/bot, /notify).
 //  - Cloudflare: the bot lives inside the worker, so a sink delivers in-process (setNotifySink).
 
-import type { FlightStatus } from "@airlock/shared";
+import type { FlightStatus } from "@airloft/shared";
 import { flights, telegram } from "./db.js";
 import { BOT_INTERNAL_URL, INTERNAL_SECRET } from "./env.js";
 

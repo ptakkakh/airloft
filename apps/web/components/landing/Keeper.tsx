@@ -30,7 +30,7 @@ export function Keeper({ scene, onReady }: { scene: RefObject<HTMLElement | null
     motion.addEventListener("change", load);
     return () => { version++; motion.removeEventListener("change", load); dispose?.(); };
   }, [scene, onReady]);
-  return <button ref={host} onClick={() => sound("keeper")} className={s.keeper} aria-label={lang === "pl" ? "Przywitaj Airlock" : "Say hi to Airlock"}>
+  return <button ref={host} onClick={() => sound("keeper")} className={s.keeper} aria-label={lang === "pl" ? "Przywitaj Airloft" : "Say hi to Airloft"}>
     <span className={s.poster} aria-hidden><i/><i/><b/></span>
   </button>;
 }

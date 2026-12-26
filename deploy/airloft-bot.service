@@ -1,6 +1,6 @@
 [Unit]
-Description=Airlock Telegram bot
-After=network-online.target airlock-worker.service
+Description=Airloft Telegram bot
+After=network-online.target airloft-worker.service
 Wants=network-online.target
 
 [Service]

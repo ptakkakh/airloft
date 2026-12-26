@@ -2,7 +2,7 @@
 // reconciliation every 30 s so nothing is missed. New flights are queued for investigation.
 
 import { PublicKey } from "@solana/web3.js";
-import { decodePending, eventsFromLogs, PENDING_FILTER, type FlightStatus, type PendingAccount } from "@airlock/shared";
+import { decodePending, eventsFromLogs, PENDING_FILTER, type FlightStatus, type PendingAccount } from "@airloft/shared";
 import { flights, lanes, now, radio, retry } from "./db.js";
 import { PROGRAM_ID } from "./env.js";
 import { conn, fetchPending, isForeignVault, knownForeign, pendingToFlight, txLogs } from "./chain.js";
@@ -45,7 +45,7 @@ export async function upsertFromChain(pending: string, sig?: string): Promise<{ 
 /** A transfer ended: status, notification and a line in its log, once. */
 export function recordEnd(pending: string, status: Exclude<FlightStatus, "in_air">, sig: string, text?: string): void {
   if (flights.raw(pending)?.status !== "in_air") return; // the log subscription or another loop was faster
-  const home = flights.get(pending)?.fromLane ? "the sender's wallet" : "Airlock";
+  const home = flights.get(pending)?.fromLane ? "the sender's wallet" : "Airloft";
   retry.clear(`release:${pending}`); retry.clear(`closed:${pending}`);
   flights.clearPlan(pending);
   flights.setStatus(pending, status, sig);
@@ -145,7 +145,7 @@ export async function reconcile(reserve = 0): Promise<void> {
       if (!(await fetchPending(pending).catch(() => null))) continue;
       flights.setStatus(pending, "in_air");
       forgetNotified(pending);
-      radio.push({ pending, ts: now(), kind: "thought", text: "This transfer is still on the way: the money has not left Airlock yet." });
+      radio.push({ pending, ts: now(), kind: "thought", text: "This transfer is still on the way: the money has not left Airloft yet." });
     }
     retry.clear(`closed:${pending}`);
     if (row.release_ts !== acc.releaseTs) flights.setRelease(pending, acc.releaseTs);

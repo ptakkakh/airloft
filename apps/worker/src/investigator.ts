@@ -2,20 +2,20 @@
 // freshness canary). An LLM may choose WHICH tools to run to test hypotheses H1–H8, but:
 //  - code always runs a mandatory minimum evidence set afterwards (whatever the LLM did),
 //  - code enforces the budget (≤20 CG / ≤40 RPC / ≤60 s; ≤6 CG on recheck),
-//  - the LLM never decides: `evaluate(obs)` from @airlock/shared does.
+//  - the LLM never decides: `evaluate(obs)` from @airloft/shared does.
 // Without an LLM (no OpenRouter key for the server or the owner), or on any LLM error, the deterministic minimum plan runs alone.
 
 import { chat, LlmError, type ChatMessage, type ChatTool, type LlmConfig } from "./llm.js";
 import { PublicKey } from "@solana/web3.js";
 import {
   ata, computeMetrics, DAY, lifeStats, looksLike, PAYMENT_USD, T, type LifeRow, type LifeStats, type CallLog, type CgTransferRow, type ContactCheck, type HubFacts, type Observation, type Transfer,
-} from "@airlock/shared";
+} from "@airloft/shared";
 import * as real from "./sources.js";
 import { BudgetExceeded, newCtx, type Ctx } from "./sources.js";
 import { heliusSources } from "./heliusSource.js";
 import { CG_HISTORY_START, CG_SUBJECT_MODE, COINGECKO_API_KEY, DATA_SOURCE, MAINNET_USDC } from "./env.js";
 
-export const PROMPT_VERSION = "airlock-investigator-v1";
+export const PROMPT_VERSION = "airloft-investigator-v1";
 
 /** The data sources the investigator uses. Injectable so tests can run the whole pipeline offline. */
 export interface SourcesApi {
@@ -528,7 +528,7 @@ export const TOOLS: ToolDef[] = [
 
 const chatTools = (label: string): ChatTool[] => TOOLS.map((t) => ({ type: "function", function: { name: t.name, description: t.description.replaceAll("CoinGecko", label), parameters: t.input_schema } }));
 
-const SYSTEM = `You are the investigator of Airlock, a control tower that holds a send of SOL or a token in escrow ("in the air") until data shows whether the recipient looks ordinary.
+const SYSTEM = `You are the investigator of Airloft, a control tower that holds a send of SOL or a token in escrow ("in the air") until data shows whether the recipient looks ordinary.
 You do NOT decide anything: deterministic code evaluates the evidence afterwards (gates D, S, R1) and also runs a mandatory minimum set of calls itself. If their results are listed in the first message, look only for what they leave open.
 Your job: choose which data tools to call, and in what order, to test these hypotheses about the recipient:
 H1 person with history · H2 shop/freelancer (many payers, returning, keeps a balance) · H3 exchange deposit address (sweeps to a huge, old wallet) · H4 fresh and quiet · H5 flow-through account (many first-time senders, fast sweeping) · H6 aggregating account (sweeps to a hub fed by many fresh addresses) · H7 old address with a sudden new rhythm · H8 not this contact (the known contact address is alive and has no link to the recipient).

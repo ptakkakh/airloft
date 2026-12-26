@@ -9,13 +9,13 @@ import { PublicKey } from "@solana/web3.js";
 import { api } from "@/lib/api";
 import { Companion } from "./Sky";
 import { Brand } from "./Brand";
-import { useAirlockActions, explainError, isSignatureCancelled } from "@/lib/chain";
+import { useAirloftActions, explainError, isSignatureCancelled } from "@/lib/chain";
 import { LangToggle, useT, type Key } from "@/lib/i18n";
 import { short } from "@/lib/format";
 import { IS_TEST } from "@/lib/config";
 import { haptic } from "@/lib/telegram";
 
-// First run for a wallet: four short scenes over the sky, then this wallet's own Airlock setup.
+// First run for a wallet: four short scenes over the sky, then this wallet's own Airloft setup.
 // One wallet = one account: everything configured here belongs to the connected address only.
 
 const SCENE_MS = 6500;
@@ -24,13 +24,13 @@ const ART = ["1f91d", "1f4b8", "1f9fe", "1f6e1"] as const;
 type Story = readonly (readonly [string, string])[] & { length: typeof ART.length };
 const COPY = {
   en: [
-    ["New wallet? Take a moment.", "When you send SOL or tokens to someone new, Airlock holds them on Solana while I check the recipient."],
+    ["New wallet? Take a moment.", "When you send SOL or tokens to someone new, Airloft holds them on Solana while I check the recipient."],
     ["Changed your mind?", "You can cancel before delivery. Open the transfer, tap Cancel, and sign in your wallet."],
     ["I check the wallet history.", "I look at who paid this address, how quickly funds moved out and how long it’s been active."],
     ["You set the limits.", "Choose the shortest and longest wait. I can shorten the wait or return the funds to you. I can’t redirect them."],
   ],
   pl: [
-    ["Nowy odbiorca? Daj sobie chwilę.", "Kiedy wysyłasz SOL lub tokeny na nowy adres, Airlock zatrzymuje środki na Solanie, a ja sprawdzam odbiorcę."],
+    ["Nowy odbiorca? Daj sobie chwilę.", "Kiedy wysyłasz SOL lub tokeny na nowy adres, Airloft zatrzymuje środki na Solanie, a ja sprawdzam odbiorcę."],
     ["Zmiana zdania?", "Możesz cofnąć przelew do chwili doręczenia. Otwórz przelew, wybierz Cofnij i podpisz w portfelu."],
     ["Sprawdzam historię portfela.", "Sprawdzam, kto płacił na ten adres, jak szybko środki wypływały i od kiedy portfel jest aktywny."],
     ["Ty ustalasz limity.", "Wybierz najkrótszy i najdłuższy czas oczekiwania. Mogę skrócić ten czas lub zwrócić Ci środki. Nie mogę zmienić odbiorcy."],
@@ -50,7 +50,7 @@ export function Onboarding({ activation, onActivation, leaving }: ActivationProp
 
   }, []);
   const { publicKey } = useWallet();
-  const key = publicKey ? `airlock.onboarded.${publicKey.toBase58()}` : "";
+  const key = publicKey ? `airloft.onboarded.${publicKey.toBase58()}` : "";
   const scenes = COPY[lang];
   const last = scenes.length; // index of the setup step
   const [i, setI] = useState(0);
@@ -191,7 +191,7 @@ const place = (axis: number[], secs: number) => {
 
 function Setup({ activation, onActivation, address, onReplay }: ActivationProps & { address: string; onReplay: () => void }) {
   const { t, lang, duration } = useT();
-  const actions = useAirlockActions();
+  const actions = useAirloftActions();
   const { connection } = useConnection();
   const { wallet, disconnect } = useWallet();
   const walletName = wallet?.adapter.name === "Burner Wallet" ? t("burner") : wallet?.adapter.name;

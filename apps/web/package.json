@@ -1,5 +1,5 @@
 {
-  "name": "@airlock/web",
+  "name": "@airloft/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,7 +10,7 @@
     "typecheck": "node scripts/check-i18n.mjs && next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@airlock/shared": "workspace:*",
+    "@airloft/shared": "workspace:*",
     "@solana/wallet-adapter-base": "^0.9.27",
     "@solana/wallet-adapter-react": "^0.15.40",
     "@solana/wallet-adapter-unsafe-burner": "^0.1.10",

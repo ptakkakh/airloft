@@ -2,15 +2,15 @@
  * Program IDL in camelCase format in order to be used in JS/TS.
  *
  * Note that this is only a type helper and is not the actual IDL. The original
- * IDL can be found at `target/idl/airlock.json`.
+ * IDL can be found at `target/idl/airloft.json`.
  */
-export type Airlock = {
+export type Airloft = {
   "address": "CDttbzCPTTYtUZ5yZMoPinfKuTzUTodxmsbFUN9WwRmx",
   "metadata": {
-    "name": "airlock",
+    "name": "airloft",
     "version": "0.1.0",
     "spec": "0.1.0",
-    "description": "Airlock: sends to strangers stay reversible exactly as long as the data says"
+    "description": "Airloft: sends to strangers stay reversible exactly as long as the data says"
   },
   "instructions": [
     {

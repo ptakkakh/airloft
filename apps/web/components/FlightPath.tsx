@@ -4,7 +4,7 @@ import { useChainNow } from "@/lib/clock";
 import { Jet } from "./icons";
 import { until } from "@/lib/format";
 import { useT } from "@/lib/i18n";
-import type { FlightStatus } from "@airlock/shared";
+import type { FlightStatus } from "@airloft/shared";
 
 /** The send window drawn as a flight: departure → floor marker → arrival (release). */
 export function FlightPath(props: {

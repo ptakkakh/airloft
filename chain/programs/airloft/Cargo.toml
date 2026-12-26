@@ -1,12 +1,12 @@
 [package]
-name = "airlock"
+name = "airloft"
 version = "0.1.0"
-description = "Airlock: sends to strangers stay reversible exactly as long as the data says"
+description = "Airloft: sends to strangers stay reversible exactly as long as the data says"
 edition = "2021"
 
 [lib]
 crate-type = ["cdylib", "lib"]
-name = "airlock"
+name = "airloft"
 
 [features]
 default = []
@@ -15,7 +15,7 @@ no-entrypoint = []
 no-idl = []
 no-log-ix-name = []
 idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
-# Kept so existing build scripts still pass `--features devnet`. Since Airlock takes SOL and any
+# Kept so existing build scripts still pass `--features devnet`. Since Airloft takes SOL and any
 # classic SPL token, the devnet and mainnet builds are the same program.
 devnet = []
 

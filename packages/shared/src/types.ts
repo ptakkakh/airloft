@@ -244,7 +244,7 @@ export interface FlightDto {
   releaseTs: number;
   isSelf: boolean;
   kind: 0 | 1;
-  /** paid to a protected address from any wallet: a return goes to the owner's wallet, not into Airlock */
+  /** paid to a protected address from any wallet: a return goes to the owner's wallet, not into Airloft */
   fromLane?: boolean;
   status: FlightStatus;
   decision: Decision | null;

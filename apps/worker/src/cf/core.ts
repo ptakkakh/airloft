@@ -1,7 +1,7 @@
 // The worker on Cloudflare: shared core logic + Durable Object storage + alarm-driven agent runs.
 // @ts-nocheck — Cloudflare runtime types are not installed.
 import { webhookCallback } from "grammy";
-import { COINGECKO_ATTRIBUTION } from "@airlock/shared";
+import { COINGECKO_ATTRIBUTION } from "@airloft/shared";
 import { createBot } from "../../../bot/src/bot.js";
 import { handleNotify } from "../../../bot/src/notify.js";
 import { createApp } from "../api.js";

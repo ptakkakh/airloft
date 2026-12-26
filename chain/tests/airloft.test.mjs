@@ -1,5 +1,5 @@
 // Integration tests against a local validator (scripts/local-validator.sh) with the devnet build.
-// run: node --test chain/tests/airlock.test.mjs   (RPC_URL defaults to http://127.0.0.1:8899)
+// run: node --test chain/tests/airloft.test.mjs   (RPC_URL defaults to http://127.0.0.1:8899)
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -8,8 +8,8 @@ import {
 } from "@solana/web3.js";
 import {
   vaultPda, ata, decodePending, decodeVault, ixInitVault, ixCreatePending, ixWindow, ixRefund, ixRelease,
-  ixOwnerOnly, ixCreateAtaIdempotent, ixTransferChecked, ixsWrapSol, ixOpenLane, ixRescueLane, lanePda, AIRLOCK_ERRORS, TOKEN_PROGRAM_ID, NATIVE_MINT,
-} from "@airlock/shared";
+  ixOwnerOnly, ixCreateAtaIdempotent, ixTransferChecked, ixsWrapSol, ixOpenLane, ixRescueLane, lanePda, AIRLOFT_ERRORS, TOKEN_PROGRAM_ID, NATIVE_MINT,
+} from "@airloft/shared";
 
 const RPC = process.env.RPC_URL ?? "http://127.0.0.1:8899";
 const PROGRAM = new PublicKey("CDttbzCPTTYtUZ5yZMoPinfKuTzUTodxmsbFUN9WwRmx");
@@ -52,7 +52,7 @@ async function expectErr(p, name) {
   try { await p; } catch (e) {
     const logs = (e.logs ?? e.transactionLogs ?? []).join("\n") + String(e.message);
     const code = /custom program error: 0x([0-9a-f]+)/i.exec(logs);
-    const got = code ? AIRLOCK_ERRORS[parseInt(code[1], 16)] ?? `0x${code[1]}` : logs.match(/Error Code: (\w+)/)?.[1] ?? logs.slice(0, 300);
+    const got = code ? AIRLOFT_ERRORS[parseInt(code[1], 16)] ?? `0x${code[1]}` : logs.match(/Error Code: (\w+)/)?.[1] ?? logs.slice(0, 300);
     assert.equal(got, name);
     return;
   }
@@ -383,7 +383,7 @@ test("lane: sends from lanes and sends signed by the owner do not disturb each o
   assert.equal((await vaultOf(o)).nextNonce, 2n);
 });
 
-test("lane: wSOL counts as SOL, and the owner can take back a token Airlock does not send", async () => {
+test("lane: wSOL counts as SOL, and the owner can take back a token Airloft does not send", async () => {
   const o = await makeOwner(1, 60), recipient = Keypair.generate().publicKey, lane = lanePda(PROGRAM, o.vault, recipient);
   await send([...ixsWrapSol(o.owner.publicKey, lane, 7_000_000n), SystemProgram.transfer({ fromPubkey: o.owner.publicKey, toPubkey: lane, lamports: 5_000_000 })], [o.owner]);
   assert.equal((await readPending(await openLane(o, recipient, WSOL, { withTokenAccount: true }))).amount, 12_000_000n);

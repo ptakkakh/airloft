@@ -1,5 +1,5 @@
 {
-  "name": "@airlock/worker",
+  "name": "@airloft/worker",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -13,7 +13,7 @@
     "cf:dev": "npx --yes wrangler@4 dev"
   },
   "dependencies": {
-    "@airlock/shared": "workspace:*",
+    "@airloft/shared": "workspace:*",
     "@hono/node-server": "^2.1.13",
     "tweetnacl": "^1.0.3",
     "@solana/web3.js": "^1.98.0",

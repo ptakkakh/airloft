@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Decision } from "@airlock/shared";
+import type { Decision } from "@airloft/shared";
 import { Attribution } from "@/components/Brand";
 import { Check } from "@/components/icons";
 import { api, type RecipientCheck } from "@/lib/api";

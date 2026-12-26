@@ -37,7 +37,7 @@ jobs:
       - name: Type-check all packages and validate translations
         run: pnpm run typecheck
       - name: Build the wallet-enabled web app
-        run: pnpm --filter @airlock/web build
+        run: pnpm --filter @airloft/web build
 
   # Merges a Dependabot PR once `verify` has passed on it. GitHub's own auto-merge needs a paid plan
   # for private repositories, so this job does the same thing. Patch and minor npm/cargo bumps merge;

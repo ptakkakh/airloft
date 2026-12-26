@@ -1,5 +1,5 @@
 import { PublicKey } from "@solana/web3.js";
-import { KNOWN_TOKENS, type TokenInfo } from "@airlock/shared";
+import { KNOWN_TOKENS, type TokenInfo } from "@airloft/shared";
 
 export type ClusterName = "localnet" | "devnet" | "mainnet-beta";
 

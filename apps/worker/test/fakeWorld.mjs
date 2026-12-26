@@ -1,4 +1,4 @@
-// An in-memory Solana cluster (the Airlock program included), CoinGecko and a mainnet data RPC behind a fake
+// An in-memory Solana cluster (the Airloft program included), CoinGecko and a mainnet data RPC behind a fake
 // global fetch. The worker code under test is the real one; only the network is replaced, and it can be broken on demand.
 import { createHash } from "node:crypto";
 import bs58 from "bs58";

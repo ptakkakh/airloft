@@ -1,7 +1,7 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
-import type { FlightDto } from "@airlock/shared";
+import type { FlightDto } from "@airloft/shared";
 import { Sky, Companion } from "@/components/Sky";
 import { Brand } from "@/components/Brand";
 import { FlightPath } from "@/components/FlightPath";

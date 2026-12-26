@@ -1,5 +1,5 @@
 [Unit]
-Description=Airlock worker (agent, listener, crank, API)
+Description=Airloft worker (agent, listener, crank, API)
 After=network-online.target
 Wants=network-online.target
 

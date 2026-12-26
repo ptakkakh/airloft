@@ -5,7 +5,7 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import {
   emptyBook, instantUsedUsd, listRecipients, lookalikeOf, parseBook, recordInstant, removeRecipient, saveRecipient, setTrust,
   type FlightDto, type InstantSend, type RecipientBook, type RecipientView, type Trust,
-} from "@airlock/shared";
+} from "@airloft/shared";
 import { CLUSTER } from "./config";
 
 // The list lives in this browser, per wallet and network. The server never sees whom somebody trusts, and cannot
@@ -54,7 +54,7 @@ const NO_FLIGHTS: FlightDto[] = [];
 export function useRecipients(flights: FlightDto[] = NO_FLIGHTS): Recipients {
   const { publicKey } = useWallet();
   const own = publicKey?.toBase58() ?? null;
-  const key = publicKey ? `airlock.recipients.${CLUSTER}.${publicKey.toBase58()}` : null;
+  const key = publicKey ? `airloft.recipients.${CLUSTER}.${publicKey.toBase58()}` : null;
   const book = useSyncExternalStore(subscribe, () => (key ? read(key) : NONE), () => NONE);
   const people = useMemo(() => listRecipients(book, flights), [book, flights]);
 

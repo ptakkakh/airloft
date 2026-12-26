@@ -5,7 +5,7 @@ import { sound } from "@/lib/sound";
 import { Reveal } from "@/components/Motion";
 import { use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
-import type { FlightDto, RadioLine } from "@airlock/shared";
+import type { FlightDto, RadioLine } from "@airloft/shared";
 import { TopBar } from "@/components/Shell";
 import { FlightPath } from "@/components/FlightPath";
 import { StatusChip } from "@/components/FlightItem";
@@ -14,7 +14,7 @@ import { AfterTransfer } from "@/components/Recipients";
 import { useRecipients } from "@/lib/recipients";
 import { Check, External, Refresh, Return } from "@/components/icons";
 import { api } from "@/lib/api";
-import { chainFlight, explainError, useAirlockActions } from "@/lib/chain";
+import { chainFlight, explainError, useAirloftActions } from "@/lib/chain";
 import { Skeleton } from "@/components/Skeleton";
 import { useT, type Key } from "@/lib/i18n";
 import { flightNo, short } from "@/lib/format";
@@ -27,7 +27,7 @@ export default function FlightPage({ params }: { params: Promise<{ id: string }>
   const { t, clock, token, lang } = useT();
   const { connection } = useConnection();
   const { publicKey } = useWallet();
-  const actions = useAirlockActions();
+  const actions = useAirloftActions();
   const [f, setF] = useState<FlightDto | null>(null);
   // trust may be offered only after more than this one transfer, so the owner's other ones are read once it lands
   const [others, setOthers] = useState<FlightDto[]>([]);

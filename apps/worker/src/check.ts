@@ -1,7 +1,7 @@
 // What the agent knows about an address before any money moves: the same fixed plan and the same rules as for a real
 // transfer. Nothing is signed, and nothing about the request is stored.
 
-import { buildCard, DAY, evaluate, type Decision, type ExplanationCard, type GateResult, type WarningLevel } from "@airlock/shared";
+import { buildCard, DAY, evaluate, type Decision, type ExplanationCard, type GateResult, type WarningLevel } from "@airloft/shared";
 import { now } from "./db.js";
 import { investigate, type InvestigationResult, type SourcesApi } from "./investigator.js";
 

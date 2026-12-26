@@ -13,7 +13,7 @@ import { useCloudPassage } from "@/components/landing/CloudPassage";
 import { LangToggle, useT } from "@/lib/i18n";
 import { returnPath } from "@/lib/returnPath";
 import { CLUSTER, IS_TEST } from "@/lib/config";
-import { COINGECKO_URL } from "@airlock/shared";
+import { COINGECKO_URL } from "@airloft/shared";
 import s from "./landing.module.css";
 
 const REPO_URL = "https://github.com/ptakkakh/airlock";
@@ -68,7 +68,7 @@ function Decisions() {
     <MotionDialog open={show} onDismiss={() => setShow(false)} panelClass={s.dialog} label={pl ? "Przykładowe decyzje" : "Example decisions"}>
       <article>
         <button className={s.close} aria-label={pl ? "Zamknij" : "Close"} onClick={() => setShow(false)}>×</button>
-        <div className={s.demoBrand}><Mark size={24}/> Airlock</div>
+        <div className={s.demoBrand}><Mark size={24}/> Airloft</div>
         <h2 id="decision-title">{pl ? "Jak długo czeka przelew?" : "How long does a transfer wait?"}</h2>
         <p>{pl ? "To zależy od historii odbiorcy. Oto dwa przelewy testowe z limitem od 1 do 20 minut." : "It depends on the recipient’s history. Here are two test transfers with limits of 1 to 20 minutes."}</p>
         <div className={s.options}>
@@ -106,7 +106,7 @@ function DemoButton() {
       {/* A real video, not an animated image: the browser decodes it in hardware and plays all 60 frames a second.
           It stays mounted while the dialog animates out (the dialog unmounts it after), or the panel would
           collapse to its header on the way out. */}
-      <video src="/demo/airlock.mp4" poster="/demo/poster.webp" autoPlay muted loop playsInline preload="auto" aria-label={t("demoCaption")} />
+      <video src="/demo/airloft.mp4" poster="/demo/poster.webp" autoPlay muted loop playsInline preload="auto" aria-label={t("demoCaption")} />
     </MotionDialog>
   </>;
 }
@@ -139,7 +139,7 @@ export default function Landing() {
   }, [open, publicKey, enter]);
 
   return <>
-    {loading && <span className="sr-only" role="status" lang={lang}>{pl ? "Ładowanie Airlock" : "Loading Airlock"}</span>}
+    {loading && <span className="sr-only" role="status" lang={lang}>{pl ? "Ładowanie Airloft" : "Loading Airloft"}</span>}
     <main ref={scene} className={s.landing} lang={lang} data-leaving={active} inert={loading}>
       <div className={s.weather} aria-hidden>
         <div className={s.sun} />
@@ -147,14 +147,14 @@ export default function Landing() {
       </div>
       <header className={s.bar}>
         <div className={s.brand}>
-          <Mark size={37}/>Airlock
+          <Mark size={37}/>Airloft
         </div>
         <LangToggle />
       </header>
       <section className={s.hero}>
         <div className={s.copy}>
           <h1>{pl ? <>Ty wysyłasz.<br/>Ja sprawdzam<br/>odbiorcę.</> : <>You hit send.<br/>I check who<br/>gets paid.</>}</h1>
-          <p>{pl ? "Jestem Airlock. Przelew czeka na Solanie, a ja sprawdzam historię portfela odbiorcy. Do chwili doręczenia możesz go cofnąć." : "I’m Airlock. Your transfer waits on Solana while I check the recipient’s wallet history. You can cancel until it arrives."}</p>
+          <p>{pl ? "Jestem Airloft. Przelew czeka na Solanie, a ja sprawdzam historię portfela odbiorcy. Do chwili doręczenia możesz go cofnąć." : "I’m Airloft. Your transfer waits on Solana while I check the recipient’s wallet history. You can cancel until it arrives."}</p>
           <div className={s.actions}>
             <button className={s.connect} disabled={active}
               onPointerEnter={() => router.prefetch("/app")} onFocus={() => router.prefetch("/app")}

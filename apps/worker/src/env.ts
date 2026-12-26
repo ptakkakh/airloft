@@ -35,7 +35,7 @@ export const CG_HISTORY_START = Math.floor(new Date(str("CG_HISTORY_START", "202
 // LLM settings (OpenRouter key/model, per-wallet overrides) live in llm.ts.
 
 export const WORKER_PORT = Number(str("WORKER_PORT", "8790"));
-export const DB_PATH = str("WORKER_DB_PATH", "./airlock.sqlite");
+export const DB_PATH = str("WORKER_DB_PATH", "./airloft.sqlite");
 export const EVIDENCE_DIR = str("EVIDENCE_DIR", resolve(process.cwd(), "../../evidence/decisions"));
 export const BOT_INTERNAL_URL = str("BOT_INTERNAL_URL", "http://localhost:8788");
 export const INTERNAL_SECRET = str("INTERNAL_SECRET", "change-me");

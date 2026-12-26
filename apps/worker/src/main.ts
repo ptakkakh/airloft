@@ -1,10 +1,10 @@
-// Airlock worker ("control tower"): API + listener + investigator/signer + crank + optional sampler.
+// Airloft worker ("control tower"): API + listener + investigator/signer + crank + optional sampler.
 // Starts and serves the API even with zero secrets; then every decision is "hold to max" with an
 // "incomplete data" card and nothing is ever refunded.
 
 import { serve } from "@hono/node-server";
 import { getConnInfo } from "@hono/node-server/conninfo";
-import { COINGECKO_ATTRIBUTION } from "@airlock/shared";
+import { COINGECKO_ATTRIBUTION } from "@airloft/shared";
 import {
   AGENT, CG_HISTORY_START, CLUSTER, COINGECKO_API_KEY, CRANK, DATA_LABEL, DATA_SOURCE, DB_PATH, EVIDENCE_DIR, IS_TEST,
   PROGRAM_ID, RPC_URL, TELEGRAM_BOT_USERNAME, WORKER_PORT,
@@ -32,7 +32,7 @@ const flags = {
 
 function banner() {
   const on = (b: boolean) => (b ? "on " : "OFF");
-  console.log(`\n  Airlock tower · ${CLUSTER} · ${RPC_URL}\n  program ${PROGRAM_ID.toBase58()} · db ${DB_PATH} · evidence ${EVIDENCE_DIR}`);
+  console.log(`\n  Airloft tower · ${CLUSTER} · ${RPC_URL}\n  program ${PROGRAM_ID.toBase58()} · db ${DB_PATH} · evidence ${EVIDENCE_DIR}`);
   const source = DATA_SOURCE === "helius" || flags.coingecko;
   console.log(`  [${on(source)}] recipient history from ${DATA_LABEL}${!source ? " — no COINGECKO_API_KEY: data is incomplete, every decision = hold to max (gate D), never refund" : DATA_SOURCE === "helius" ? " (DATA_RPC_URL must be a Helius address; on any other RPC the data is incomplete and nothing is refunded)" : ""}`);
   console.log(`  [${on(flags.llm)}] LLM investigator via OpenRouter ${flags.llm ? `(default ${DEFAULT_MODEL})` : "— no OPENROUTER_API_KEY (or AGENT_LLM=0): fixed plan unless a wallet set its own key"}`);

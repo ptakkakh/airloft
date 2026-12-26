@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
-import type { FlightDto, RecipientStatus, RecipientView } from "@airlock/shared";
+import type { FlightDto, RecipientStatus, RecipientView } from "@airloft/shared";
 import { MotionDialog, Reveal } from "@/components/Motion";
 import { RecipientCheckCard, useRecipientCheck } from "@/components/RecipientCheck";
 import { useT, type Key } from "@/lib/i18n";

@@ -1,5 +1,5 @@
-import { DECISION_COPY, HYPOTHESIS_COPY, type Decision, type Hypothesis, type RadioLine } from "@airlock/shared";
-import type { Lang } from "@airlock/shared/copy";
+import { DECISION_COPY, HYPOTHESIS_COPY, type Decision, type Hypothesis, type RadioLine } from "@airloft/shared";
+import type { Lang } from "@airloft/shared/copy";
 
 // Existing evidence files contain the original English condition, not its ID.
 // Localize the presentation only. The signed evidence and its hash stay intact.
@@ -136,8 +136,8 @@ export const tidyNumbers = (text: string) => text.replace(/(\d+)([.,])(\d{3,})/g
   String(Number(Number(`${i}.${d}`).toFixed(2))).replace(".", sep));
 
 export function radioText(line: RadioLine, lang: Lang) {
-  // lines stored before the rename still say "flight"
-  if (lang === "en") return line.text.replace(/^New flight: (\S+) →/, "New transfer: $1 USDC →").replace("Flight is no longer in the air", "Transfer is no longer on the way").replace(/ — evidence [0-9a-f]+…$/, "");
+  // lines stored before the renames still say "flight" and "Airlock"
+  if (lang === "en") return line.text.replace(/^New flight: (\S+) →/, "New transfer: $1 USDC →").replace(/\bAirlock\b/g, "Airloft").replace("Flight is no longer in the air", "Transfer is no longer on the way").replace(/ — evidence [0-9a-f]+…$/, "");
   const { kind, meta, text } = line;
   if (kind === "decision") {
     const d = DECISION_COPY[meta?.decision as Decision];
@@ -151,20 +151,20 @@ export function radioText(line: RadioLine, lang: Lang) {
     return count ? action + " — liczba wyników: " + count : action;
   }
   if (kind === "tx") {
-    const action = { memo: "Zapisano dowód na Solanie", refund: /wallet/.test(text) ? "Środki wróciły do Twojego portfela" : "Środki wróciły do Airlock", shorten: "Skrócono czas ochrony", extend: "Wydłużono czas ochrony" }[String(meta?.action)];
+    const action = { memo: "Zapisano dowód na Solanie", refund: /wallet/.test(text) ? "Środki wróciły do Twojego portfela" : "Środki wróciły do Airloft", shorten: "Skrócono czas ochrony", extend: "Wydłużono czas ochrony" }[String(meta?.action)];
     return [action ?? "Zapisano transakcję", text.match(/\d\d:\d\d:\d\d UTC/)?.[0], String(meta?.sig ?? "").slice(0,8)].filter(Boolean).join(" · ");
   }
   if (kind === "error") {
     if (/no longer (in the air|on the way)/i.test(text)) return "Przelew nie jest już w drodze.";
     if (/^Release failed/.test(text)) return "Nie udało się doręczyć przelewu. Kolejna próba nastąpi automatycznie.";
-    if (/uses another agent/.test(text)) return "To konto Airlock ma innego agenta.";
+    if (/uses another agent/.test(text)) return "To konto Airloft ma innego agenta.";
     if (/off-chain only/.test(text)) return "Decyzję zapisano tylko poza siecią Solana. Sprawdź klucz agenta.";
     if (/fixed plan/.test(text)) return "Agent kontynuuje sprawdzanie według stałego planu.";
     if (/Transaction failed/.test(text)) return "Transakcja agenta nie powiodła się.";
     if (/evidence file/.test(text)) return "Nie udało się zapisać dowodów.";
     return "Nie udało się ukończyć sprawdzenia.";
   }
-  if (/still on the way/.test(text)) return "Przelew nadal jest w drodze: pieniądze nie opuściły jeszcze Airlock.";
+  if (/still on the way/.test(text)) return "Przelew nadal jest w drodze: pieniądze nie opuściły jeszcze Airloft.";
   if (/^The account of this transfer is closed/.test(text)) return "Konto przelewu jest zamknięte. Szukam transakcji, która je zamknęła.";
   if (text.startsWith("No transaction:")) return "Agent nie wysłał transakcji.";
   if (/^Re-check/.test(text)) return "Ponowne sprawdzenie odbiorcy.";
@@ -196,8 +196,8 @@ export function txText(line: RadioLine, lang: Lang, clock: (ts: number) => strin
   const home = /sender's wallet/.test(text); // paid through a protected address
   switch (action) {
     case "release": return pl ? "Doręczono odbiorcy" : "Delivered to the recipient";
-    case "cancel": return home ? (pl ? "Cofnięty przez nadawcę, pieniądze w portfelu" : "Cancelled by the sender, money back in the wallet") : pl ? "Cofnięty przez nadawcę, pieniądze w Airlock" : "Cancelled by the sender, money back in Airlock";
-    case "refund": return home ? (pl ? "Agent odesłał pieniądze do portfela" : "The agent sent the money back to the wallet") : pl ? "Agent zwrócił pieniądze do Airlock" : "The agent returned the money to Airlock";
+    case "cancel": return home ? (pl ? "Cofnięty przez nadawcę, pieniądze w portfelu" : "Cancelled by the sender, money back in the wallet") : pl ? "Cofnięty przez nadawcę, pieniądze w Airloft" : "Cancelled by the sender, money back in Airloft";
+    case "refund": return home ? (pl ? "Agent odesłał pieniądze do portfela" : "The agent sent the money back to the wallet") : pl ? "Agent zwrócił pieniądze do Airloft" : "The agent returned the money to Airloft";
     case "shorten": return pl ? `Agent skrócił czas ochrony${when ? `: dotrze o ${when}` : ""}` : `The agent shortened the wait${when ? `: arrives at ${when}` : ""}`;
     case "extend": return pl ? `Agent wydłużył czas ochrony${when ? `: dotrze o ${when}` : ""}` : `The agent extended the wait${when ? `: arrives at ${when}` : ""}`;
     case "memo": return pl ? "Agent zapisał dowód decyzji" : "The agent saved proof of its decision";

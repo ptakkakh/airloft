@@ -2,7 +2,7 @@
 
 import { sound } from "@/lib/sound";
 import Link from "next/link";
-import { DECISION_COPY, STATUS_COPY, type FlightDto } from "@airlock/shared";
+import { DECISION_COPY, STATUS_COPY, type FlightDto } from "@airloft/shared";
 import { FlightPath } from "./FlightPath";
 import { Check, Clock, Close, Return } from "./icons";
 import { short } from "@/lib/format";
@@ -62,7 +62,7 @@ export function FlightItem({ f }: { f: FlightDto }) {
   );
 }
 
-/** A plain wallet transfer (e.g. sent from Phantom): visible here, but Airlock never held it. */
+/** A plain wallet transfer (e.g. sent from Phantom): visible here, but Airloft never held it. */
 export function WalletTransferItem({ w }: { w: import("@/lib/chain").WalletTransfer }) {
   const { lang, token, clock } = useT();
   const pl = lang === "pl";
@@ -71,15 +71,15 @@ export function WalletTransferItem({ w }: { w: import("@/lib/chain").WalletTrans
   const incoming = w.amount > 0;
   const name = !incoming && w.counterparty ? list.find(w.counterparty)?.name : "";
   const instant = list.book.instant.some((s) => s.sig === w.sig);
-  const title = w.airlock
-    ? (incoming ? (pl ? "Z Airlock" : "From Airlock") : (pl ? "Do Airlock" : "Into Airlock"))
+  const title = w.airloft
+    ? (incoming ? (pl ? "Z Airloft" : "From Airloft") : (pl ? "Do Airloft" : "Into Airloft"))
     : w.counterparty
     ? `${incoming ? (pl ? "Od " : "From ") : (pl ? "Do " : "To ")}${name || short(w.counterparty)}`
     : incoming ? (pl ? `Otrzymane ${w.symbol}` : `Received ${w.symbol}`) : (pl ? `Wysłane ${w.symbol}` : `Sent ${w.symbol}`);
   return (
     <a href={solscanTx(w.sig)} target="_blank" rel="noreferrer" className="list-item wallet-item" style={{ display: "block" }}>
       <div className="row">
-        <div className={`avatar avatar--plain ${w.airlock ? "avatar--move" : incoming ? "avatar--in" : "avatar--out"}`} aria-hidden><MoveIcon kind={w.airlock ? "move" : incoming ? "in" : "out"} /></div>
+        <div className={`avatar avatar--plain ${w.airloft ? "avatar--move" : incoming ? "avatar--in" : "avatar--out"}`} aria-hidden><MoveIcon kind={w.airloft ? "move" : incoming ? "in" : "out"} /></div>
         <div className="grow">
           <div className="row between">
             <strong style={{ fontSize: 15, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{title}</strong>
@@ -87,7 +87,7 @@ export function WalletTransferItem({ w }: { w: import("@/lib/chain").WalletTrans
           </div>
           <div className="row between" style={{ marginTop: 3 }}>
             <span className="muted num" style={{ fontSize: 13 }}>{w.ts ? clock(w.ts) : ""}</span>
-            <span className={`chip ${instant ? "chip--good" : "chip--plain"}`}>{w.airlock ? (pl ? "Między Twoimi kontami" : "Between your accounts") : incoming ? (pl ? "Wpłata do portfela" : "Received in wallet") : instant ? t("instantChip") : (pl ? "Z portfela, bez ochrony" : "From wallet, unprotected")}</span>
+            <span className={`chip ${instant ? "chip--good" : "chip--plain"}`}>{w.airloft ? (pl ? "Między Twoimi kontami" : "Between your accounts") : incoming ? (pl ? "Wpłata do portfela" : "Received in wallet") : instant ? t("instantChip") : (pl ? "Z portfela, bez ochrony" : "From wallet, unprotected")}</span>
           </div>
         </div>
       </div>

@@ -5,11 +5,11 @@ import { formats } from "./format";
 import { sound, subscribeSound, soundEnabled, toggleSound } from "@/lib/sound";
 import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import s from "@/app/landing.module.css";
-import { VOCAB, type Lang } from "@airlock/shared/copy";
+import { VOCAB, type Lang } from "@airloft/shared/copy";
 
 const UI = {
   en: {
-    description: "Airlock checks the recipient while your transfer waits on Solana.",
+    description: "Airloft checks the recipient while your transfer waits on Solana.",
     watchDemo: "Watch it work", demoCaption: "A test transfer: the check, early delivery and cancel",
     help: "How it works", tourClose: "Close", tourDone: "Done",
     tourBalanceT: "Your wallet", tourBalanceB: "The same SOL and tokens you see in Phantom. There is no separate balance to top up.",
@@ -26,7 +26,7 @@ const UI = {
     meansKnown: "Your transfers have arrived here on more than one day. The next one still waits until you decide to trust the address.",
     meansKnownSoon: "A transfer has already arrived here. You can trust the address after another one, sent at least a day later.",
     meansNew: "Transfers here wait, and you can cancel them. You can trust the address after two that arrive, sent at least a day apart.",
-    meansBlocked: "Airlock won’t send anything to this address.",
+    meansBlocked: "Airloft won’t send anything to this address.",
     trustThis: "Trust this address", trustYes: "Yes, I trust it", trustNo: "Not now", untrust: "Stop trusting", block: "Block", unblock: "Unblock",
     trustQuestion: "Transfers here will go straight away, up to {limit} a day for everyone you trust together, and you won’t be able to cancel them. Make sure this really is the person’s address, best by voice.",
     trustQuestionOff: "Instant transfers are off, so money will still wait until you turn them on. Make sure this really is the person’s address, best by voice.",
@@ -36,7 +36,7 @@ const UI = {
     savedPeople: "Your recipients", orNewAddress: "Or a new address", blockedCant: "You blocked this address. Unblock it in Recipients if you want to send here.",
     lookalikeTitle: "This is a different address than {name}", lookalikeBody: "Only the beginning and end match. Scammers make such addresses on purpose. Marked characters differ:", lookalikeAck: "I know it’s a different address, and I want to send here", lookalikeTrust: "I know it’s a different address, and I trust it",
     goesNow: "Goes straight away", goesNowSub: "You trust this address, so the money won’t wait. You can’t cancel this transfer.", waitInstead: "Hold it anyway, so I can cancel", sendNowInstead: "Send straight away",
-    whyLimit: "This is over your daily limit for instant transfers, so it waits.", whyPrice: "I don’t know the dollar value of this token, so the transfer waits.", whyFunds: "Part of the money is in Airlock, so the transfer waits.", whyWarning: "You trust this address, but the agent sees warning signs, so the transfer waits.", whyOff: "Instant transfers are off, so this one waits.",
+    whyLimit: "This is over your daily limit for instant transfers, so it waits.", whyPrice: "I don’t know the dollar value of this token, so the transfer waits.", whyFunds: "Part of the money is in Airloft, so the transfer waits.", whyWarning: "You trust this address, but the agent sees warning signs, so the transfer waits.", whyOff: "Instant transfers are off, so this one waits.",
     signNow: "Sign and send now", sentNow: "Sent", sentNowNote: "The money is in the recipient’s wallet.", done: "Done", instantChip: "Straight away, trusted", tourPeopleT: "Whom you trust", tourPeopleB: "Everyone you send to. You can trust the ones you know well and block the bad ones.",
     sourceText: "Original text (English)", checkPassed: "Check passed", checkFailed: "Check failed", powered: "Powered by",
     cancelledSignature: "Signature cancelled.",
@@ -63,7 +63,7 @@ const UI = {
     ZeroAmount: "Enter an amount above zero.",
     BadKind: "Choose a recipient type.",
     InsufficientFunds: "Insufficient funds.",
-    UnsupportedToken: "Airlock supports SOL and standard SPL tokens. This one uses Token-2022, which it can’t protect.",
+    UnsupportedToken: "Airloft supports SOL and standard SPL tokens. This one uses Token-2022, which it can’t protect.",
     AmountTooSmall: "A SOL send must be at least 0.001 SOL.",
     BadRecipientAccount: "The recipient’s token account doesn’t match.",
     BadRecipient: "Check the recipient address.",
@@ -84,20 +84,20 @@ const UI = {
     signTakeoff: "Sign and send", signing: "Waiting for your signature…", tookOff: "On the way", sentNote: "The agent is checking the recipient now. Until it arrives, you can cancel it with one tap.", viewFlight: "Follow the transfer",
     noVault: "Protection is not on yet", noVaultSub: "Choose once the shortest and longest time a send to a stranger may wait before it arrives.",
     createVault: "Turn on protection", refuelAmount: "How much to move into your protected balance?", refuelGo: "Add",
-    insufficient: "Not enough in your wallet", insufficientParked: "That is more than came back to Airlock", walletBal: "Wallet", walletBalance: "Wallet balance", onTheWay: "On the way", parked: "Back in Airlock:", moveToWallet: "Move to wallet", sendProtected: "Send protected", faucetDone: "Test USDC is on its way to your wallet.", availableToSend: "Available", fromWalletNote: "The money comes from your wallet in the same signature.", liveTower: "Agent is online", workerOff: "Agent offline — the send still waits the full protection time and can be cancelled.", onChain: "On Solana", onChainSub: "Every step is a public transaction", agentSteps: "All agent steps",
+    insufficient: "Not enough in your wallet", insufficientParked: "That is more than came back to Airloft", walletBal: "Wallet", walletBalance: "Wallet balance", onTheWay: "On the way", parked: "Back in Airloft:", moveToWallet: "Move to wallet", sendProtected: "Send protected", faucetDone: "Test USDC is on its way to your wallet.", availableToSend: "Available", fromWalletNote: "The money comes from your wallet in the same signature.", liveTower: "Agent is online", workerOff: "Agent offline — the send still waits the full protection time and can be cancelled.", onChain: "On Solana", onChainSub: "Every step is a public transaction", agentSteps: "All agent steps",
     evidence: "Evidence", onchain: "On-chain hash", openSolscan: "Open in Solscan", copyLink: "Copy status link", copied: "Copied",
     recipientView: "This page is for the recipient — no wallet needed.", willLand: "Arrives at", nothingToDo: "Nothing to do: it arrives automatically.", asset: "What you send", valueMayChange: "The dollar value may change before the transfer arrives. The number of tokens stays the same.", solReserve: "A little SOL stays in your wallet for network fees.", minSol: "Minimum 0.001 SOL", yourTokens: "Your tokens", approxUsd: "about",
     landedAt: "Arrived at", returnedAt: "Returned to the sender", flightNo: "Transfer", status: "Status", amountCol: "Amount",
     settings: "Limits", agentKey: "Agent key", guardKey: "Telegram cancel key", revoke: "Revoke now", revoked: "Revoked",
     linkTelegram: "Link Telegram", linkTelegramSub: "Get alerts on your phone and cancel a send with one tap.",
-    seconds: "s", minutes: "min", hours: "h", days: "d", demoNote: "Test network. The SOL and tokens here aren’t real.", turnBackConfirm: "Cancel this send? The money goes back to Airlock, and you can move it to your wallet.", turnBackYes: "Yes, cancel", turnBackKeep: "Keep it",
+    seconds: "s", minutes: "min", hours: "h", days: "d", demoNote: "Test network. The SOL and tokens here aren’t real.", turnBackConfirm: "Cancel this send? The money goes back to Airloft, and you can move it to your wallet.", turnBackYes: "Yes, cancel", turnBackKeep: "Keep it",
     radarEmpty: "No recipients sampled yet.", recipients: "recipients", early: "Arrives early", halfW: "Shorter wait", full: "Full time", wouldReturn: "Would be returned",
     fullWindowNote: "Withdrawals to yourself always take the longest time.", landingNote: "arrives", person: "Person", business: "Business",
     back: "Back", maxBtn: "Max", tabHome: "Balance", enter: "Open", hello: "Hello", gateTitle: "Connect your wallet", gateCancel: "you can still cancel", gateFine: "One wallet is one account, with its own limits.",
-    contactLabel: "Known address of this person (optional)", contactPh: "Their earlier address, if you have one", notFound: "Transfer not found.", testUsdc: "Get test USDC", burner: "Test wallet (local)", fixedNote: "Limits are fixed on-chain. To change them, set up protection again with a new wallet.", guardNote: "It can only send a transfer back to Airlock. A stolen bot can at most give you your money back.", agentCol: "Agent", detected: "Detected", local: "Local", install: "Install", openBot: "Open the bot", cancelHint: "You came here to cancel this transfer. Tap Cancel and sign. The money comes back to Airlock, and you can move it to your wallet.",
+    contactLabel: "Known address of this person (optional)", contactPh: "Their earlier address, if you have one", notFound: "Transfer not found.", testUsdc: "Get test USDC", burner: "Test wallet (local)", fixedNote: "Limits are fixed on-chain. To change them, set up protection again with a new wallet.", guardNote: "It can only send a transfer back to Airloft. A stolen bot can at most give you your money back.", agentCol: "Agent", detected: "Detected", local: "Local", install: "Install", openBot: "Open the bot", cancelHint: "You came here to cancel this transfer. Tap Cancel and sign. The money comes back to Airloft, and you can move it to your wallet.",
   },
   pl: {
-    description: "Airlock sprawdza odbiorcę, gdy przelew czeka na doręczenie w sieci Solana.",
+    description: "Airloft sprawdza odbiorcę, gdy przelew czeka na doręczenie w sieci Solana.",
     watchDemo: "Zobacz, jak działa", demoCaption: "Przelew testowy: sprawdzenie, wcześniejsze doręczenie i cofnięcie",
     help: "Jak to działa", tourClose: "Zamknij", tourDone: "Gotowe",
     tourBalanceT: "Twój portfel", tourBalanceB: "Te same SOL i tokeny, które widzisz w Phantomie. Nie ma osobnego salda do zasilania.",
@@ -114,7 +114,7 @@ const UI = {
     meansKnown: "Twoje przelewy docierały tu już w różne dni. Następny też poczeka, dopóki nie zdecydujesz, że ufasz temu adresowi.",
     meansKnownSoon: "Przelew już tu dotarł. Zaufać możesz po kolejnym, wysłanym co najmniej dobę później.",
     meansNew: "Przelewy tutaj czekają i możesz je cofnąć. Zaufać możesz, gdy dotrą dwa, wysłane w odstępie co najmniej doby.",
-    meansBlocked: "Airlock nic nie wyśle na ten adres.",
+    meansBlocked: "Airloft nic nie wyśle na ten adres.",
     trustThis: "Ufam temu adresowi", trustYes: "Tak, ufam", trustNo: "Nie teraz", untrust: "Cofnij zaufanie", block: "Zablokuj", unblock: "Odblokuj",
     trustQuestion: "Przelewy tutaj pójdą od razu i ich nie cofniesz. Limit to {limit} na dobę, łącznie dla wszystkich zaufanych. Upewnij się, że to naprawdę adres tej osoby, najlepiej głosem.",
     trustQuestionOff: "Przelewy od razu są wyłączone, więc pieniądze nadal poczekają, dopóki ich nie włączysz. Upewnij się, że to naprawdę adres tej osoby, najlepiej głosem.",
@@ -124,7 +124,7 @@ const UI = {
     savedPeople: "Twoi odbiorcy", orNewAddress: "Albo nowy adres", blockedCant: "Ten adres jest przez Ciebie zablokowany. Jeśli chcesz tu wysłać, odblokuj go w Odbiorcach.",
     lookalikeTitle: "To inny adres niż {name}", lookalikeBody: "Zgadza się tylko początek i koniec. Oszuści celowo tworzą takie adresy. Zaznaczone znaki są inne:", lookalikeAck: "Wiem, że to inny adres, i chcę tu wysłać", lookalikeTrust: "Wiem, że to inny adres, i mu ufam",
     goesNow: "Pójdzie od razu", goesNowSub: "Ufasz temu adresowi, więc pieniądze nie czekają. Tego przelewu nie cofniesz.", waitInstead: "Przytrzymaj mimo to, z możliwością cofnięcia", sendNowInstead: "Wyślij od razu",
-    whyLimit: "To więcej niż Twój dzienny limit przelewów od razu, więc ten poczeka.", whyPrice: "Nie znam wartości tego tokena w dolarach, więc przelew poczeka.", whyFunds: "Część pieniędzy jest w Airlock, więc przelew poczeka.", whyWarning: "Ufasz temu adresowi, ale agent widzi sygnały ostrzegawcze, więc przelew poczeka.", whyOff: "Przelewy od razu są wyłączone, więc ten poczeka.",
+    whyLimit: "To więcej niż Twój dzienny limit przelewów od razu, więc ten poczeka.", whyPrice: "Nie znam wartości tego tokena w dolarach, więc przelew poczeka.", whyFunds: "Część pieniędzy jest w Airloft, więc przelew poczeka.", whyWarning: "Ufasz temu adresowi, ale agent widzi sygnały ostrzegawcze, więc przelew poczeka.", whyOff: "Przelewy od razu są wyłączone, więc ten poczeka.",
     signNow: "Podpisz i wyślij od razu", sentNow: "Wysłano", sentNowNote: "Pieniądze są w portfelu odbiorcy.", done: "Gotowe", instantChip: "Od razu, zaufany", tourPeopleT: "Komu ufasz", tourPeopleB: "Każdy, komu wysyłasz. Dobrze znanym możesz zaufać, a złe adresy zablokować.",
     sourceText: "Tekst źródłowy po angielsku", checkPassed: "Warunek spełniony", checkFailed: "Warunek niespełniony", powered: "Dane dostarcza",
     cancelledSignature: "Anulowano podpis.",
@@ -151,7 +151,7 @@ const UI = {
     ZeroAmount: "Podaj kwotę większą od zera.",
     BadKind: "Wybierz typ odbiorcy.",
     InsufficientFunds: "Za mało środków.",
-    UnsupportedToken: "Airlock obsługuje SOL i zwykłe tokeny SPL. Ten używa Token-2022, którego nie da się bezpiecznie chronić.",
+    UnsupportedToken: "Airloft obsługuje SOL i zwykłe tokeny SPL. Ten używa Token-2022, którego nie da się bezpiecznie chronić.",
     AmountTooSmall: "Przelew SOL musi mieć co najmniej 0,001 SOL.",
     BadRecipientAccount: "Konto tokenów odbiorcy się nie zgadza.",
     BadRecipient: "Sprawdź adres odbiorcy.",
@@ -172,17 +172,17 @@ const UI = {
     signTakeoff: "Podpisz i wyślij", signing: "Czekam na podpis…", tookOff: "W drodze", sentNote: "Agent właśnie sprawdza odbiorcę. Dopóki przelew nie dotrze, cofniesz go jednym stuknięciem.", viewFlight: "Śledź przelew",
     noVault: "Ochrona nie jest jeszcze włączona", noVaultSub: "Wybierz raz najkrótszy i najdłuższy czas, przez jaki przelew do obcej osoby czeka, zanim dotrze.",
     createVault: "Włącz ochronę", refuelAmount: "Ile przenieść do chronionego salda?", refuelGo: "Wpłać",
-    insufficient: "Za mało w portfelu", insufficientParked: "To więcej, niż wróciło do Airlock", walletBal: "Portfel", walletBalance: "Saldo portfela", onTheWay: "W drodze", parked: "Wróciło do Airlock:", moveToWallet: "Przenieś do portfela", sendProtected: "Wyślij z ochroną", faucetDone: "Testowe USDC są w drodze do portfela.", availableToSend: "Dostępne", fromWalletNote: "Pieniądze pobiorę z portfela w tym samym podpisie.", liveTower: "Agent działa", workerOff: "Agent offline — przelew i tak czeka pełny czas ochrony i można go cofnąć.", onChain: "Na Solanie", onChainSub: "Każdy krok to publiczna transakcja", agentSteps: "Wszystkie kroki agenta",
+    insufficient: "Za mało w portfelu", insufficientParked: "To więcej, niż wróciło do Airloft", walletBal: "Portfel", walletBalance: "Saldo portfela", onTheWay: "W drodze", parked: "Wróciło do Airloft:", moveToWallet: "Przenieś do portfela", sendProtected: "Wyślij z ochroną", faucetDone: "Testowe USDC są w drodze do portfela.", availableToSend: "Dostępne", fromWalletNote: "Pieniądze pobiorę z portfela w tym samym podpisie.", liveTower: "Agent działa", workerOff: "Agent offline — przelew i tak czeka pełny czas ochrony i można go cofnąć.", onChain: "Na Solanie", onChainSub: "Każdy krok to publiczna transakcja", agentSteps: "Wszystkie kroki agenta",
     evidence: "Dowody", onchain: "Hash na łańcuchu", openSolscan: "Otwórz w Solscan", copyLink: "Kopiuj link do statusu", copied: "Skopiowano",
     recipientView: "Ta strona jest dla odbiorcy — portfel niepotrzebny.", willLand: "Dotrze o", nothingToDo: "Nic nie musisz robić: dotrze automatycznie.", asset: "Co wysyłasz", valueMayChange: "Wartość w dolarach może się zmienić, zanim przelew dotrze. Liczba tokenów zostaje ta sama.", solReserve: "Trochę SOL zostaje w portfelu na opłaty sieci.", minSol: "Minimum 0,001 SOL", yourTokens: "Twoje tokeny", approxUsd: "około",
     landedAt: "Dotarł o", returnedAt: "Wrócił do nadawcy", flightNo: "Przelew", status: "Status", amountCol: "Kwota",
     settings: "Limity", agentKey: "Klucz agenta", guardKey: "Klucz anulowania z Telegrama", revoke: "Odwołaj teraz", revoked: "Odwołany",
     linkTelegram: "Połącz Telegram", linkTelegramSub: "Powiadomienia na telefonie i cofanie przelewu jednym stuknięciem.",
-    seconds: "s", minutes: "min", hours: "h", days: "d", demoNote: "Sieć testowa. SOL i tokeny nie są tu prawdziwe.", turnBackConfirm: "Cofnąć ten przelew? Pieniądze wrócą do Airlock, skąd przeniesiesz je do portfela.", turnBackYes: "Tak, cofnij", turnBackKeep: "Zostaw",
+    seconds: "s", minutes: "min", hours: "h", days: "d", demoNote: "Sieć testowa. SOL i tokeny nie są tu prawdziwe.", turnBackConfirm: "Cofnąć ten przelew? Pieniądze wrócą do Airloft, skąd przeniesiesz je do portfela.", turnBackYes: "Tak, cofnij", turnBackKeep: "Zostaw",
     radarEmpty: "Jeszcze nie sprawdzono żadnych odbiorców.", recipients: "odbiorców", early: "Dotrze wcześniej", halfW: "Krótsze oczekiwanie", full: "Pełny czas", wouldReturn: "Wróciłby do nadawcy",
     fullWindowNote: "Wypłata do siebie zawsze czeka najdłużej.", landingNote: "dotrze", person: "Osoba", business: "Firma",
     back: "Wstecz", maxBtn: "Maks", tabHome: "Saldo", enter: "Otwórz", hello: "Cześć", gateTitle: "Połącz portfel", gateCancel: "wciąż możesz cofnąć", gateFine: "Jeden portfel to jedno konto, z własnymi limitami.",
-    contactLabel: "Znany adres tej osoby (opcjonalnie)", contactPh: "Jej wcześniejszy adres, jeśli go masz", notFound: "Nie znaleziono przelewu.", testUsdc: "Pobierz testowe USDC", burner: "Portfel testowy (lokalny)", fixedNote: "Limity są zapisane na łańcuchu. Żeby je zmienić, włącz ochronę od nowa z nowym portfelem.", guardNote: "Może tylko cofnąć przelew do Airlock. Skradziony bot najwyżej odda Ci pieniądze.", agentCol: "Agent", detected: "Wykryty", local: "Lokalny", install: "Zainstaluj", openBot: "Otwórz bota", cancelHint: "Chcesz cofnąć ten przelew. Stuknij „Cofnij” i podpisz. Pieniądze wrócą do Airlock, skąd przeniesiesz je do portfela.",
+    contactLabel: "Znany adres tej osoby (opcjonalnie)", contactPh: "Jej wcześniejszy adres, jeśli go masz", notFound: "Nie znaleziono przelewu.", testUsdc: "Pobierz testowe USDC", burner: "Portfel testowy (lokalny)", fixedNote: "Limity są zapisane na łańcuchu. Żeby je zmienić, włącz ochronę od nowa z nowym portfelem.", guardNote: "Może tylko cofnąć przelew do Airloft. Skradziony bot najwyżej odda Ci pieniądze.", agentCol: "Agent", detected: "Wykryty", local: "Lokalny", install: "Zainstaluj", openBot: "Otwórz bota", cancelHint: "Chcesz cofnąć ten przelew. Stuknij „Cofnij” i podpisz. Pieniądze wrócą do Airloft, skąd przeniesiesz je do portfela.",
   },
 } as const;
 
@@ -206,7 +206,7 @@ const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (k: Key) 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
   useEffect(() => {
-    const saved = localStorage.getItem("airlock.lang") === "pl" ? "pl" : "en";
+    const saved = localStorage.getItem("airloft.lang") === "pl" ? "pl" : "en";
     setLangState(saved);
   }, []);
   useEffect(() => {
@@ -214,7 +214,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     document.querySelector('meta[name="description"]')?.setAttribute("content", messages[lang].description);
   }, [lang]);
   const setLang = (l: Lang) => {
-    localStorage.setItem("airlock.lang", l);
+    localStorage.setItem("airloft.lang", l);
     setLangState(l);
   };
   const network = CLUSTER === "mainnet-beta" ? "Solana Mainnet" : CLUSTER === "devnet" ? "Solana Devnet" : "Localnet";

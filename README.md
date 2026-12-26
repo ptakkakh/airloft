@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/icon.png" width="80" height="80" alt="Airlock">
+  <img src="docs/images/icon.png" width="80" height="80" alt="Airloft">
 </p>
 
-<h1 align="center">Airlock</h1>
+<h1 align="center">Airloft</h1>
 
 <p align="center">
   <b>English</b> ·
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <b>You hit send. Airlock checks who gets paid.</b><br>
+  <b>You hit send. Airloft checks who gets paid.</b><br>
   Your SOL or token waits in a Solana program while an agent checks the recipient’s wallet history.<br>
   You can cancel until it arrives.
 </p>
@@ -32,15 +32,15 @@
   <img src="docs/images/demo.webp" alt="A test transfer in the app: limits, sending 25 USDC, the agent checking the recipient, delivery after one minute, a cancel, and the proof on Solana." width="100%">
 </p>
 
-A normal crypto transfer is final the moment you sign it. Airlock adds the pause a bank would give you: a send to someone new waits, and how long depends on who is on the other side. An established wallet gets paid sooner. An empty or suspicious one waits the full time you chose.
+A normal crypto transfer is final the moment you sign it. Airloft adds the pause a bank would give you: a send to someone new waits, and how long depends on who is on the other side. An established wallet gets paid sooner. An empty or suspicious one waits the full time you chose.
 
-- **Your wallet stays yours.** You keep using Phantom. Airlock protects the transfers you start in Airlock, and nothing else.
+- **Your wallet stays yours.** You keep using Phantom. Airloft protects the transfers you start in Airloft, and nothing else.
 - **You see the check before you sign,** and the reasons behind every decision after.
-- **You decide whom to trust.** Everyone you send to lands on your recipients list. You can trust an address after two transfers, sent at least a day apart, have arrived there. If you turn on instant sends, trusted addresses get paid straight away, up to one daily limit for all of them. Block one and Airlock won't send to it. An address that imitates one you know stops you before you sign.
+- **You decide whom to trust.** Everyone you send to lands on your recipients list. You can trust an address after two transfers, sent at least a day apart, have arrived there. If you turn on instant sends, trusted addresses get paid straight away, up to one daily limit for all of them. Block one and Airloft won't send to it. An address that imitates one you know stops you before you sign.
 - **The agent cannot take the money.** The program lets it change the delivery time within your limits or return the money to you. It has no way to send it anywhere else.
 
 > [!WARNING]
-> Airlock is a preview on Solana devnet, with test money only. The program has not been audited. See [Status](#status).
+> Airloft is a preview on Solana devnet, with test money only. The program has not been audited. See [Status](#status).
 
 ## What it looks like
 
@@ -108,7 +108,7 @@ flowchart TD
 
 <p align="center"><img src="docs/images/use-cases.svg" alt="UML use-case diagram: the sender connects a wallet, sets limits, sends, tracks, cancels, picks the AI model and links Telegram; the AI agent checks the recipient (including reading wallet history), can shorten the wait or return the money, and writes an evidence hash; the crank releases when time is up; the recipient sees the status page." width="100%"></p>
 
-| | A normal transfer | With Airlock |
+| | A normal transfer | With Airloft |
 |---|---|---|
 | **You press send** | The money is gone | It waits in a Solana program (PDA) |
 | **Recipient looks ordinary** | — | The agent cuts the wait, never below your floor |
@@ -140,13 +140,13 @@ Code: [`investigator.ts`](apps/worker/src/investigator.ts) (tools and minimum pl
 
 ## How Solana is used
 
-An Anchor program, [`chain/programs/airlock/src/lib.rs`](chain/programs/airlock/src/lib.rs), devnet id [`CDttbzCPTTYtUZ5yZMoPinfKuTzUTodxmsbFUN9WwRmx`](https://solscan.io/account/CDttbzCPTTYtUZ5yZMoPinfKuTzUTodxmsbFUN9WwRmx?cluster=devnet), holds each protected send in a PDA:
+An Anchor program, [`chain/programs/airloft/src/lib.rs`](chain/programs/airloft/src/lib.rs), devnet id [`CDttbzCPTTYtUZ5yZMoPinfKuTzUTodxmsbFUN9WwRmx`](https://solscan.io/account/CDttbzCPTTYtUZ5yZMoPinfKuTzUTodxmsbFUN9WwRmx?cluster=devnet), holds each protected send in a PDA:
 
 | Instruction | Who | What it can do |
 |---|---|---|
-| `init_vault(floor, max, agent, guard)` | owner | One Airlock account per wallet, with the shortest and longest wait. |
+| `init_vault(floor, max, agent, guard)` | owner | One Airloft account per wallet, with the shortest and longest wait. |
 | `open_lane(kind)` | anyone | Turns money sent to a recipient's lane (an address derived from your account and the recipient) into a pending send. The app does both steps in one transaction. `kind` is person or business. |
-| `create_pending(amount, kind)` | owner | The same from money already in the Airlock account. Also used for withdrawals to yourself. |
+| `create_pending(amount, kind)` | owner | The same from money already in the Airloft account. Also used for withdrawals to yourself. |
 | `rescue_lane(kind)` | owner | Takes back tokens on a lane that cannot become a send, only to the owner's token account. |
 | `shorten(new_ts, evidence_hash)` | agent | Never earlier than the owner's floor. |
 | `extend(new_ts, evidence_hash)` | agent | Never later than the owner's max. |
@@ -154,7 +154,7 @@ An Anchor program, [`chain/programs/airlock/src/lib.rs`](chain/programs/airlock/
 | `release()` | anyone | After `release_ts`, only to the recipient's token account. The worker's crank calls it every 60 s. |
 | `revoke_agent` / `revoke_guard` | owner | Switch the agent or the Telegram cancel key off at any time. |
 
-SOL (as wrapped SOL) and classic SPL token mints are accepted; Token-2022 mints are refused with `UnsupportedToken`. Withdrawals to yourself always wait the full maximum (scammers say "withdraw to yourself first"). Each agent decision carries a Memo `airlock:v1:<pending>:<action>:<evidence hash>`.
+SOL (as wrapped SOL) and classic SPL token mints are accepted; Token-2022 mints are refused with `UnsupportedToken`. Withdrawals to yourself always wait the full maximum (scammers say "withdraw to yourself first"). Each agent decision carries a Memo `airloft:v1:<pending>:<action>:<evidence hash>` (`airlock:v1:` before the app was renamed in December 2026).
 
 ## How the agent decides
 
@@ -210,10 +210,10 @@ NEXT_PUBLIC_SOLANA_CLUSTER=localnet pnpm dev:web
 ```bash
 pnpm -r typecheck
 pnpm verify:evidence  # check local decision files against their SHA-256 filenames
-pnpm --filter @airlock/shared test            # gates and metrics on fixtures
-pnpm --filter @airlock/worker test            # budget, degraded data never refunds, R1 needs two evaluations, API contract
-pnpm --filter @airlock/bot test               # messages, buttons, deep links
-pnpm --filter @airlock/chain-tests test:chain # program invariants against a local validator
+pnpm --filter @airloft/shared test            # gates and metrics on fixtures
+pnpm --filter @airloft/worker test            # budget, degraded data never refunds, R1 needs two evaluations, API contract
+pnpm --filter @airloft/bot test               # messages, buttons, deep links
+pnpm --filter @airloft/chain-tests test:chain # program invariants against a local validator
 ```
 
 ### Environment
@@ -224,7 +224,7 @@ See [`.env.example`](.env.example). The important ones:
 |---|---|
 | `DATA_SOURCE` | `coingecko` or `helius`: where the recipient's history comes from. Empty: CoinGecko when its key is set, otherwise Helius. `helius` needs a Helius address in `DATA_RPC_URL`; on any other RPC every investigation is incomplete and every send waits its maximum. |
 | `COINGECKO_API_KEY` | CoinGecko Pro key (Analyst or higher), only for the CoinGecko source. |
-| `PROGRAM_ID`, `NEXT_PUBLIC_PROGRAM_ID` | The Airlock program the worker and the web app use. Empty: the one behind the hosted preview (see [Status](#status)). |
+| `PROGRAM_ID`, `NEXT_PUBLIC_PROGRAM_ID` | The Airloft program the worker and the web app use. Empty: the one behind the hosted preview (see [Status](#status)). |
 | `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | Server default for the agent's model. Wallets can override both. |
 | `SOLANA_CLUSTER`, `RPC_URL`, `DATA_RPC_URL` | `localnet`, `devnet` or `mainnet-beta`; use a private RPC for data checks. |
 | `RPC_PROXY_TARGET` (web) | Private RPC the web app's `/api/rpc` forwards to, so the key never reaches the browser. |
@@ -241,9 +241,9 @@ See [`.env.example`](.env.example). The important ones:
 
 ## Status
 
-Airlock is in development. The hosted app is a preview: Solana devnet, a test wallet, a rate-limited test-USDC faucet and the real agent.
+Airloft is in development. The hosted app is a preview: Solana devnet, a test wallet, a rate-limited test-USDC faucet and the real agent.
 
-**The hosted preview is behind this repository.** It runs the previous program, [`toeC7VkiFHkGQFFTc1GfXSWXmpCbGXQzjGMPcQsNGe3`](https://solscan.io/account/toeC7VkiFHkGQFFTc1GfXSWXmpCbGXQzjGMPcQsNGe3?cluster=devnet), where a cancelled send returns to your Airlock account instead of your wallet. The images above come from that version too.
+**The hosted preview is behind this repository.** It runs the previous program, [`toeC7VkiFHkGQFFTc1GfXSWXmpCbGXQzjGMPcQsNGe3`](https://solscan.io/account/toeC7VkiFHkGQFFTc1GfXSWXmpCbGXQzjGMPcQsNGe3?cluster=devnet), where a cancelled send returns to your Airloft account instead of your wallet. The images above come from that version too.
 
 Before real money:
 
@@ -268,4 +268,4 @@ Before real money:
 
 ## License
 
-[MIT](LICENSE). Data in the test results and recorded examples: [Powered by CoinGecko API](https://www.coingecko.com/en/api/?utm_source=airlock&utm_medium=referral). Airlock is not affiliated with CoinGecko.
+[MIT](LICENSE). Data in the test results and recorded examples: [Powered by CoinGecko API](https://www.coingecko.com/en/api/?utm_source=airloft&utm_medium=referral). Airloft is not affiliated with CoinGecko.

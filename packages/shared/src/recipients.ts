@@ -151,7 +151,7 @@ export function sendRoute(o: {
   /** null = the dollar value is unknown */
   amountUsd: number | null;
   usedUsd: number; limitUsd: number;
-  /** the wallet alone covers it (money that came back to Airlock can only leave through a protected send) */
+  /** the wallet alone covers it (money that came back to Airloft can only leave through a protected send) */
   inWallet: boolean;
   /** the agent sees strong warning signs on this address right now */
   warned: boolean;

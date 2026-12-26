@@ -13,10 +13,10 @@ const display = Archivo({ subsets: ["latin", "latin-ext"], variable: "--font-arc
 const text = Hanken_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-hanken", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Airlock",
-  description: "Airlock checks the recipient while your transfer waits on Solana. You can cancel until it arrives.",
+  title: "Airloft",
+  description: "Airloft checks the recipient while your transfer waits on Solana. You can cancel until it arrives.",
   icons: { icon: "/icon.svg" },
-  appleWebApp: { capable: true, title: "Airlock", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Airloft", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -30,12 +30,16 @@ export const viewport: Viewport = {
 // clouds. The landing keeps its daylight; its styles do not read the theme.
 const themeBoot = `document.documentElement.dataset.theme='dark'`;
 
+// The app was called Airlock until December 2026. What the browser saved under that name (test wallet, recipients,
+// language) moves to the new one before any code reads it.
+const renameStorage = `try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('airlock.')!==0)return;var n='airloft.'+k.slice(8);if(localStorage.getItem(n)===null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)})}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-theme="dark" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
         <Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />
-        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
+        <script dangerouslySetInnerHTML={{ __html: `${themeBoot};${renameStorage}` }} />
       </head>
       <body>
         <Providers><CloudPassage>{children}</CloudPassage></Providers>

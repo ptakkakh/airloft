@@ -1,4 +1,4 @@
-// Airlock Telegram bot: internal /notify server for the worker + grammY long polling.
+// Airloft Telegram bot: internal /notify server for the worker + grammY long polling.
 
 import { BOT_DRY_RUN, BOT_PORT, INTERNAL_SECRET, TELEGRAM_BOT_TOKEN, WEB_APP_URL, WORKER_URL } from "./env.js";
 import { createBot, setCommands } from "./bot.js";

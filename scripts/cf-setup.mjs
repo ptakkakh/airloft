@@ -42,7 +42,7 @@ function collect() {
 const cmd = process.argv[2];
 if (cmd === "secrets") {
   const secrets = collect();
-  const dir = mkdtempSync(join(tmpdir(), "airlock-cf-"));
+  const dir = mkdtempSync(join(tmpdir(), "airloft-cf-"));
   const file = join(dir, "secrets.json");
   try {
     writeFileSync(file, JSON.stringify(secrets), { mode: 0o600 });
@@ -79,7 +79,7 @@ if (cmd === "secrets") {
   }
 } else if (cmd === "import") {
   const base = (process.argv[3] ?? "").replace(/\/+$/, "");
-  const dbPath = resolve(process.argv[4] ?? join(root, "apps/worker/airlock.sqlite"));
+  const dbPath = resolve(process.argv[4] ?? join(root, "apps/worker/airloft.sqlite"));
   const { DatabaseSync } = await import("node:sqlite");
   const db = new DatabaseSync(dbPath, { readOnly: true });
   const post = async (table, rows) => {

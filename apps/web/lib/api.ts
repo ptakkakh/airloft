@@ -1,4 +1,4 @@
-import type { Decision, Evidence, ExplanationCard, FlightDto, RadioLine, TokenInfo, WarningLevel } from "@airlock/shared";
+import type { Decision, Evidence, ExplanationCard, FlightDto, RadioLine, TokenInfo, WarningLevel } from "@airloft/shared";
 import { WORKER_URL } from "./config";
 
 async function get<T>(path: string): Promise<T> {
@@ -46,7 +46,7 @@ export interface AgentSettings {
 
 /** The exact text the wallet signs to change agent settings. The worker rebuilds and verifies it. */
 export const agentSettingsMessage = (o: { owner: string; model: string; key: string; ts: number }) =>
-  `Airlock agent settings\nowner: ${o.owner}\nmodel: ${o.model}\nkey: ${o.key}\nts: ${o.ts}`;
+  `Airloft agent settings\nowner: ${o.owner}\nmodel: ${o.model}\nkey: ${o.key}\nts: ${o.ts}`;
 
 export const api = {
   flights: (owner: string) => get<FlightDto[]>(`/flights?owner=${owner}`),
@@ -54,14 +54,14 @@ export const api = {
   radio: (pending: string) => get<RadioLine[]>(`/flights/${pending}/radio`),
   evidence: (hash: string) => get<Evidence>(`/evidence/${hash}.json`),
   recheck: (pending: string) => post<{ ok: boolean }>(`/flights/${pending}/recheck`, {}),
-  /** signed over transferDetailsMessage (@airlock/shared) */
+  /** signed over transferDetailsMessage (@airloft/shared) */
   label: ({ pending, ...body }: { pending: string; owner: string; label: string; contact: string; ts: number; signature: string }) => post<{ ok: boolean }>(`/flights/${pending}/label`, body),
   announce: (pending: string, sig: string) => post<{ ok: boolean }>(`/flights/announce`, { pending, sig }),
   radar: () => get<RadarSummary>(`/radar`),
   tokens: (mints: string[]) => get<(TokenInfo & { priceUsd: number | null })[]>(`/tokens?mints=${mints.join(",")}`),
   /** what the agent knows about an address before anything is signed */
   check: (o: { recipient: string; kind: 0 | 1; contact: string }) => get<RecipientCheck>(`/check?${new URLSearchParams({ recipient: o.recipient, kind: String(o.kind), ...(o.contact ? { contact: o.contact } : {}) })}`),
-  /** signed over telegramLinkMessage (@airlock/shared) */
+  /** signed over telegramLinkMessage (@airloft/shared) */
   telegramLink: (body: { owner: string; ts: number; signature: string }) => post<{ code: string; url: string | null }>(`/telegram/link`, body),
   agentSettings: (owner: string) => get<AgentSettings>(`/agent-settings?owner=${owner}`),
   saveAgentSettings: (body: { owner: string; model: string; apiKey?: string; key: string; ts: number; signature: string }) =>

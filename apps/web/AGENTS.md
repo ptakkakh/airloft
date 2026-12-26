@@ -16,7 +16,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-## Airlock interface languages
+## Airloft interface languages
 
 Ship English and Polish together with every user-facing change, including errors, pending states, tooltips and accessible names. Keep English as the default. Add new interface strings to both dictionaries in `lib/i18n.tsx` and render them with `useT()`. Store message keys in state so changing languages updates existing notices. Use the same hook for amounts, dates and durations. Keep wallet addresses, signatures, user labels and evidence files intact. Localize new agent events in `lib/agentCopy.ts`.
 

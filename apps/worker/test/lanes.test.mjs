@@ -22,7 +22,7 @@ before(async () => {
   DB = await import("../dist/db.js"); N = await import("../dist/notify.js"); H = await import("../dist/health.js");
   A = await import("../dist/agent.js"); L = await import("../dist/listener.js"); C = await import("../dist/crank.js"); S = await import("../dist/lanes.js");
   const API = await import("../dist/api.js");
-  shared = await import("@airlock/shared");
+  shared = await import("@airloft/shared");
   N.setNotifySink(async (b) => { told.push(b); });
   A.scheduler.enqueue = (p, m) => { queue.push([p, m]); return true; };
   app = API.createApp({ enqueue: () => true, isBusy: () => false, upsertFromChain: L.upsertFromChain, faucet: async () => ({ ok: true }), status: () => ({}) });
@@ -146,7 +146,7 @@ test("only the owner can have an address watched, and only for somebody else", a
   assert.equal((await ask(o.wallet, { recipient: o.owner })).status, 409);
   setNow(T0 + 2);
   assert.equal((await ask(o.wallet, { recipient: o.vault })).status, 409);
-  assert.equal((await ask(thief, { recipient: r })).status, 409, "no Airlock account");
+  assert.equal((await ask(thief, { recipient: r })).status, 409, "no Airloft account");
   world.vault(pk(), { owner: thief.publicKey.toBase58(), lanes: true });
   setNow(T0 + 3);
   assert.match((await ask(thief, { recipient: r })).body.error, /another agent/);

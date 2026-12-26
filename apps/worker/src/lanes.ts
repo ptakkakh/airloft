@@ -4,7 +4,7 @@
 // nothing here can redirect money; the worst a broken worker can do is to leave it lying there.
 
 import { PublicKey } from "@solana/web3.js";
-import { ata, decodeVault, ixOpenLane, KNOWN_TOKENS, lanePda, NATIVE_MINT, vaultPda } from "@airlock/shared";
+import { ata, decodeVault, ixOpenLane, KNOWN_TOKENS, lanePda, NATIVE_MINT, vaultPda } from "@airloft/shared";
 import { AGENT, CLUSTER, CRANK, PROGRAM_ID, USDC_MINT } from "./env.js";
 import { conn, explainTxError, isRejected, sendTx } from "./chain.js";
 import { kv, lanes, retry, type LaneRow } from "./db.js";
@@ -41,10 +41,10 @@ export async function addLane(o: { owner: string; recipient: string; kind: 0 | 1
   if (!known) {
     if (lanes.byOwner(o.owner).length >= MAX_LANES_PER_OWNER) throw new Error(`at most ${MAX_LANES_PER_OWNER} protected addresses per wallet`);
     const info = await conn.getAccountInfo(vault, "confirmed");
-    if (!info || !info.owner.equals(PROGRAM_ID)) throw new Error("this wallet has no Airlock account yet");
+    if (!info || !info.owner.equals(PROGRAM_ID)) throw new Error("this wallet has no Airloft account yet");
     const v = decodeVault(info.data), agent = v.agent.toBase58();
-    if (v.laneNonce === null) throw new Error("this Airlock program has no protected addresses");
-    if (!AGENT || (agent !== NO_AGENT && agent !== AGENT.publicKey.toBase58())) throw new Error("this Airlock account uses another agent");
+    if (v.laneNonce === null) throw new Error("this Airloft program has no protected addresses");
+    if (!AGENT || (agent !== NO_AGENT && agent !== AGENT.publicKey.toBase58())) throw new Error("this Airloft account uses another agent");
   }
   lanes.put({ address, owner: o.owner, vault: vault.toBase58(), recipient: o.recipient, kind: o.kind, label: o.label });
   return lanes.get(address)!;
@@ -67,7 +67,7 @@ async function look(rows: LaneRow[]): Promise<Deposit[]> {
 async function open(d: Deposit): Promise<string> {
   const vault = new PublicKey(d.lane.vault);
   const info = await conn.getAccountInfo(vault, "confirmed");
-  if (!info) throw new Error("the Airlock account is not readable");
+  if (!info) throw new Error("the Airloft account is not readable");
   const laneNonce = decodeVault(info.data).laneNonce;
   if (laneNonce === null) throw new Error("custom program error: this vault has no lanes");
   const { ix, pending } = ixOpenLane(PROGRAM_ID, {

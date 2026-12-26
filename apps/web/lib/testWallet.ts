@@ -1,7 +1,7 @@
 import { UnsafeBurnerWalletAdapter } from "@solana/wallet-adapter-unsafe-burner";
 import { Keypair } from "@solana/web3.js";
 
-const KEY = "airlock.testWallet";
+const KEY = "airloft.testWallet";
 
 /**
  * The throwaway wallet offered on test networks. The library's version makes a new key on every page load, so a

@@ -11,12 +11,12 @@ import { ConnectGate, TopBar, useVaultOrHome } from "@/components/Shell";
 import { FlightPath } from "@/components/FlightPath";
 import { Skeleton } from "@/components/Skeleton";
 import { Del, Plane, Tower } from "@/components/icons";
-import { explainError, spendable, useAirlockActions, useHangar, MIN_SOL_SEND } from "@/lib/chain";
+import { explainError, spendable, useAirloftActions, useHangar, MIN_SOL_SEND } from "@/lib/chain";
 import { AssetTabs, useAssetChoice } from "@/components/AssetPicker";
 import { RecipientCheckCard, isWarning, useRecipientCheck } from "@/components/RecipientCheck";
 import { FullAddress, Lookalike, RecipientRow, StatusWord, statusMeaning } from "@/components/Recipients";
 import { useRecipients } from "@/lib/recipients";
-import { cleanLabel, isNativeMint, sendRoute, transferDetailsMessage, type RecipientView, type SendRoute } from "@airlock/shared";
+import { cleanLabel, isNativeMint, sendRoute, transferDetailsMessage, type RecipientView, type SendRoute } from "@airloft/shared";
 import { useT, type Key } from "@/lib/i18n";
 import { isStable, short } from "@/lib/format";
 import { chainNow } from "@/lib/clock";
@@ -62,7 +62,7 @@ function Flow({ home, mint, wanted }: { home: boolean; mint: string | null; want
   const { publicKey, signMessage } = useWallet();
   const h = useHangar();
   const ok = useVaultOrHome(h.loading, !!h.vault);
-  const actions = useAirlockActions();
+  const actions = useAirloftActions();
   const router = useRouter();
   const [step, commitStep] = useState<0 | 1 | 2 | 3>(0);
   const setStep = useCallback((next: 0 | 1 | 2) => changeStep(next < step, () => commitStep(next)), [step]);
@@ -78,7 +78,7 @@ function Flow({ home, mint, wanted }: { home: boolean; mint: string | null; want
   const [ack, setAck] = useState<string | null>(null); // the lookalike address the sender has confirmed
   const [hold, setHold] = useState(false); // trusted, but this one should wait
 
-  // moving money home offers only what came back to Airlock
+  // moving money home offers only what came back to Airloft
   const choices = home ? h.assets.filter((a) => a.vault > 0) : h.assets;
   const [asset, chooseAsset] = useAssetChoice(choices, mint);
   const pick = (m: string) => { if (m !== asset?.mint) setAmount("0"); chooseAsset(m); };
@@ -90,7 +90,7 @@ function Flow({ home, mint, wanted }: { home: boolean; mint: string | null; want
   const known = !home && kind === 0 ? contact.trim() : "";
   const contactErr: Key | null = !known ? null : !isAddress(known) ? "contactInvalid" : known === recipient ? "contactSame" : null;
   const check = useRecipientCheck({ recipient, kind, contact: known, ready: !home && step >= 1 && validTo && !contactErr });
-  // A send can spend the wallet plus anything that came back to Airlock; moving home only what is in Airlock.
+  // A send can spend the wallet plus anything that came back to Airloft; moving home only what is in Airloft.
   const inVault = asset?.vault ?? 0;
   const available = !asset ? 0 : home ? inVault : spendable(asset) + inVault;
   const fromWallet = home ? 0 : Math.max(0, val - inVault);

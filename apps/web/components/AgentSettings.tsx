@@ -62,7 +62,7 @@ export function AgentSettingsCard() {
         <div className="stack" style={{ marginTop: 14, gap: 12 }}>
           <dl className="kv">
             <dt>{pl ? "Teraz" : "Now"}</dt><dd>{s.model ?? s.defaultModel}{!s.model && <span className="muted"> · {pl ? "domyślny" : "default"}</span>}</dd>
-            <dt>{pl ? "Klucz" : "Key"}</dt><dd>{s.keyLast4 ? `${pl ? "Twój" : "Yours"} ••••${s.keyLast4}` : s.serverKey ? (pl ? "Airlock" : "Airlock's") : (pl ? "brak — agent działa bez AI" : "none — agent runs without AI")}</dd>
+            <dt>{pl ? "Klucz" : "Key"}</dt><dd>{s.keyLast4 ? `${pl ? "Twój" : "Yours"} ••••${s.keyLast4}` : s.serverKey ? (pl ? "Airloft" : "Airloft's") : (pl ? "brak — agent działa bez AI" : "none — agent runs without AI")}</dd>
           </dl>
           <div className="field">
             <label htmlFor="model">{pl ? "Model (identyfikator z OpenRouter)" : "Model (OpenRouter id)"}</label>

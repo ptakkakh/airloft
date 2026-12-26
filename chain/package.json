@@ -1,7 +1,7 @@
 {
-  "name": "@airlock/chain-tests",
+  "name": "@airloft/chain-tests",
   "private": true,
   "type": "module",
-  "scripts": { "test:chain": "node --test tests/airlock.test.mjs" },
-  "dependencies": { "@airlock/shared": "workspace:*", "@solana/web3.js": "^1.98.0" }
+  "scripts": { "test:chain": "node --test tests/airloft.test.mjs" },
+  "dependencies": { "@airloft/shared": "workspace:*", "@solana/web3.js": "^1.98.0" }
 }

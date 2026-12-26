@@ -3,7 +3,7 @@
 // and bounds age — it can only veto.
 
 import { Connection, PublicKey, type ParsedAccountData } from "@solana/web3.js";
-import { ata, sha256Hex, T, type CallLog, type CgTransferRow, type Transfer } from "@airlock/shared";
+import { ata, sha256Hex, T, type CallLog, type CgTransferRow, type Transfer } from "@airloft/shared";
 import { COINGECKO_API_KEY, COINGECKO_BASE_URL, DATA_RPC_URL, MAINNET_USDC } from "./env.js";
 import { ownerCache } from "./db.js";
 import { fetchMs, fetchT, pause, runNow } from "./runtime.js";

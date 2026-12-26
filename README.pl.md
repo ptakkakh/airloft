@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/icon.png" width="80" height="80" alt="Airlock">
+  <img src="docs/images/icon.png" width="80" height="80" alt="Airloft">
 </p>
 
-<h1 align="center">Airlock</h1>
+<h1 align="center">Airloft</h1>
 
 <p align="center">
   <a href="README.md">English</a> ·
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <b>Ty wysyłasz. Airlock sprawdza odbiorcę.</b><br>
+  <b>Ty wysyłasz. Airloft sprawdza odbiorcę.</b><br>
   Twoje SOL lub tokeny czekają w programie na Solanie, a agent sprawdza historię portfela odbiorcy.<br>
   Do chwili doręczenia możesz cofnąć przelew.
 </p>
@@ -32,15 +32,15 @@
   <img src="docs/images/demo.webp" alt="Przelew testowy w aplikacji: limity, wysyłka 25 USDC, agent sprawdza odbiorcę, doręczenie po minucie, cofnięcie i dowód na Solanie." width="100%">
 </p>
 
-Zwykły przelew krypto jest ostateczny w chwili podpisu. Airlock dodaje przerwę, jaką dałby Ci bank: przelew do kogoś nowego czeka, a jak długo, zależy od tego, kto jest po drugiej stronie. Portfel z dobrą historią dostaje pieniądze szybciej. Pusty albo podejrzany czeka pełny czas, który wybierzesz.
+Zwykły przelew krypto jest ostateczny w chwili podpisu. Airloft dodaje przerwę, jaką dałby Ci bank: przelew do kogoś nowego czeka, a jak długo, zależy od tego, kto jest po drugiej stronie. Portfel z dobrą historią dostaje pieniądze szybciej. Pusty albo podejrzany czeka pełny czas, który wybierzesz.
 
-- **Portfel zostaje Twój.** Nadal używasz Phantoma. Airlock chroni przelewy rozpoczęte w Airlock i nic poza nimi.
+- **Portfel zostaje Twój.** Nadal używasz Phantoma. Airloft chroni przelewy rozpoczęte w Airloft i nic poza nimi.
 - **Wynik sprawdzenia widzisz przed podpisem,** a powody każdej decyzji także po nim.
-- **Ty decydujesz, komu ufasz.** Każdy, komu wysyłasz, trafia na listę odbiorców. Adresowi możesz zaufać, gdy dotrą tam dwa przelewy wysłane w odstępie co najmniej doby. Jeśli włączysz przelewy od razu, zaufani dostaną pieniądze bez czekania, do jednego dziennego limitu dla wszystkich. Na zablokowany adres Airlock nic nie wyśle. Adres udający znajomy zatrzyma Cię przed podpisem.
+- **Ty decydujesz, komu ufasz.** Każdy, komu wysyłasz, trafia na listę odbiorców. Adresowi możesz zaufać, gdy dotrą tam dwa przelewy wysłane w odstępie co najmniej doby. Jeśli włączysz przelewy od razu, zaufani dostaną pieniądze bez czekania, do jednego dziennego limitu dla wszystkich. Na zablokowany adres Airloft nic nie wyśle. Adres udający znajomy zatrzyma Cię przed podpisem.
 - **Agent nie może zabrać pieniędzy.** Program pozwala mu zmienić czas doręczenia w Twoich limitach albo oddać pieniądze Tobie. Nie ma jak wysłać ich nigdzie indziej.
 
 > [!WARNING]
-> Airlock to wersja testowa na devnecie Solany, tylko z testowymi pieniędzmi. Program nie przeszedł audytu. Zobacz [Stan projektu](#stan-projektu).
+> Airloft to wersja testowa na devnecie Solany, tylko z testowymi pieniędzmi. Program nie przeszedł audytu. Zobacz [Stan projektu](#stan-projektu).
 
 ## Jak to wygląda
 
@@ -108,7 +108,7 @@ flowchart TD
 
 <p align="center"><img src="docs/images/use-cases.pl.svg" alt="Diagram przypadków użycia UML: nadawca podłącza portfel, ustawia limity, wysyła, śledzi, cofa, wybiera model AI i łączy Telegram; agent AI sprawdza odbiorcę (w tym czyta historię portfela), może skrócić czekanie albo zwrócić pieniądze i zapisuje hash dowodu; crank wypłaca po czasie; odbiorca widzi stronę statusu." width="100%"></p>
 
-| | Zwykły przelew | Z Airlock |
+| | Zwykły przelew | Z Airloft |
 |---|---|---|
 | **Klikasz „wyślij”** | Pieniądze znikają | Czekają w programie na Solanie (PDA) |
 | **Odbiorca wygląda zwyczajnie** | — | Agent skraca czas, nigdy poniżej Twojego minimum |
@@ -140,13 +140,13 @@ Kod: [`investigator.ts`](apps/worker/src/investigator.ts) (narzędzia i obowiąz
 
 ## Jak używamy Solany
 
-Program w Anchorze, [`chain/programs/airlock/src/lib.rs`](chain/programs/airlock/src/lib.rs), na devnecie [`CDttbzCPTTYtUZ5yZMoPinfKuTzUTodxmsbFUN9WwRmx`](https://solscan.io/account/CDttbzCPTTYtUZ5yZMoPinfKuTzUTodxmsbFUN9WwRmx?cluster=devnet), trzyma każdy chroniony przelew w PDA:
+Program w Anchorze, [`chain/programs/airloft/src/lib.rs`](chain/programs/airloft/src/lib.rs), na devnecie [`CDttbzCPTTYtUZ5yZMoPinfKuTzUTodxmsbFUN9WwRmx`](https://solscan.io/account/CDttbzCPTTYtUZ5yZMoPinfKuTzUTodxmsbFUN9WwRmx?cluster=devnet), trzyma każdy chroniony przelew w PDA:
 
 | Instrukcja | Kto | Co może |
 |---|---|---|
-| `init_vault(floor, max, agent, guard)` | właściciel | Jedno konto Airlock na portfel, z najkrótszym i najdłuższym czasem. |
+| `init_vault(floor, max, agent, guard)` | właściciel | Jedno konto Airloft na portfel, z najkrótszym i najdłuższym czasem. |
 | `open_lane(kind)` | każdy | Zamienia pieniądze wysłane na adres pośredni odbiorcy (wyliczony z Twojego konta i odbiorcy) w oczekujący przelew. Aplikacja robi oba kroki w jednej transakcji. `kind` to osoba albo firma. |
-| `create_pending(amount, kind)` | właściciel | To samo z pieniędzy leżących już na koncie Airlock. Służy też do wypłat do samego siebie. |
+| `create_pending(amount, kind)` | właściciel | To samo z pieniędzy leżących już na koncie Airloft. Służy też do wypłat do samego siebie. |
 | `rescue_lane(kind)` | właściciel | Odzyskuje z adresu pośredniego tokeny, które nie mogą stać się przelewem, tylko na konto tokenów właściciela. |
 | `shorten(new_ts, evidence_hash)` | agent | Nigdy wcześniej niż minimum właściciela. |
 | `extend(new_ts, evidence_hash)` | agent | Nigdy później niż maksimum właściciela. |
@@ -154,7 +154,7 @@ Program w Anchorze, [`chain/programs/airlock/src/lib.rs`](chain/programs/airlock
 | `release()` | każdy | Po `release_ts`, tylko na konto tokenów odbiorcy. Crank workera wywołuje to co 60 s. |
 | `revoke_agent` / `revoke_guard` | właściciel | Wyłącza agenta albo klucz anulowania z Telegrama w dowolnej chwili. |
 
-Program przyjmuje SOL (jako wrapped SOL) i zwykłe tokeny SPL; minty Token-2022 odrzuca błędem `UnsupportedToken`. Wypłaty do samego siebie zawsze czekają pełne maksimum (oszuści mówią „najpierw wypłać do siebie”). Każda decyzja agenta ma Memo `airlock:v1:<pending>:<akcja>:<hash dowodów>`.
+Program przyjmuje SOL (jako wrapped SOL) i zwykłe tokeny SPL; minty Token-2022 odrzuca błędem `UnsupportedToken`. Wypłaty do samego siebie zawsze czekają pełne maksimum (oszuści mówią „najpierw wypłać do siebie”). Każda decyzja agenta ma Memo `airloft:v1:<pending>:<akcja>:<hash dowodów>` (`airlock:v1:` przed zmianą nazwy w grudniu 2026).
 
 ## Jak decyduje agent
 
@@ -200,9 +200,9 @@ W sieci testowej lista portfeli ma portfel testowy, a **Testowe USDC** woła fau
 
 ## Stan projektu
 
-Airlock jest w budowie. Aplikacja online to wersja testowa: devnet Solany, portfel testowy, faucet testowych USDC z limitem i prawdziwy agent.
+Airloft jest w budowie. Aplikacja online to wersja testowa: devnet Solany, portfel testowy, faucet testowych USDC z limitem i prawdziwy agent.
 
-**Wersja online jest starsza niż to repozytorium.** Używa poprzedniego programu, [`toeC7VkiFHkGQFFTc1GfXSWXmpCbGXQzjGMPcQsNGe3`](https://solscan.io/account/toeC7VkiFHkGQFFTc1GfXSWXmpCbGXQzjGMPcQsNGe3?cluster=devnet), w którym cofnięty przelew wraca na konto Airlock, a nie do portfela. Z tej wersji pochodzą też obrazy powyżej.
+**Wersja online jest starsza niż to repozytorium.** Używa poprzedniego programu, [`toeC7VkiFHkGQFFTc1GfXSWXmpCbGXQzjGMPcQsNGe3`](https://solscan.io/account/toeC7VkiFHkGQFFTc1GfXSWXmpCbGXQzjGMPcQsNGe3?cluster=devnet), w którym cofnięty przelew wraca na konto Airloft, a nie do portfela. Z tej wersji pochodzą też obrazy powyżej.
 
 Zanim pojawią się prawdziwe pieniądze:
 
@@ -214,4 +214,4 @@ Zanim pojawią się prawdziwe pieniądze:
 
 ## Licencja
 
-[MIT](LICENSE). Dane w wynikach testów i nagranych przykładach: [Powered by CoinGecko API](https://www.coingecko.com/en/api/?utm_source=airlock&utm_medium=referral). Airlock nie jest powiązany z CoinGecko.
+[MIT](LICENSE). Dane w wynikach testów i nagranych przykładach: [Powered by CoinGecko API](https://www.coingecko.com/en/api/?utm_source=airloft&utm_medium=referral). Airloft nie jest powiązany z CoinGecko.

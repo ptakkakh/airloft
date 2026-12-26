@@ -1,5 +1,5 @@
 {
-  "name": "airlock",
+  "name": "airloft",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -7,9 +7,9 @@
   "scripts": {
     "verify:evidence": "node scripts/verify-evidence.mjs",
     "verify": "pnpm run verify:evidence && pnpm -r test",
-    "dev:web": "pnpm --filter @airlock/web dev",
-    "dev:worker": "pnpm --filter @airlock/worker dev",
-    "dev:bot": "pnpm --filter @airlock/bot dev",
+    "dev:web": "pnpm --filter @airloft/web dev",
+    "dev:worker": "pnpm --filter @airloft/worker dev",
+    "dev:bot": "pnpm --filter @airloft/bot dev",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck"

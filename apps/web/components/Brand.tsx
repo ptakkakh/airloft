@@ -1,6 +1,6 @@
 import { useT } from "@/lib/i18n";
 import Link from "next/link";
-import { COINGECKO_URL } from "@airlock/shared";
+import { COINGECKO_URL } from "@airloft/shared";
 
 export function Mark({ size = 21 }: { size?: number }) {
   return (
@@ -13,9 +13,9 @@ export function Mark({ size = 21 }: { size?: number }) {
 
 export function Brand({ href = "/" }: { href?: string }) {
   return (
-    <Link href={href} className="brand" aria-label="Airlock">
+    <Link href={href} className="brand" aria-label="Airloft">
       <span className="brand__mark"><Mark /></span>
-      Airlock
+      Airloft
     </Link>
   );
 }

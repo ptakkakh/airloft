@@ -16,7 +16,9 @@ export function verifyOwner(s: Signed, nowTs = now()): void {
   if (key.length !== 32) throw new Error("bad owner");
   if (!Number.isFinite(s.ts) || Math.abs(nowTs - s.ts) > SIGNATURE_TTL_SECS) throw new Error("signature expired — try again");
   const sig = Buffer.from(typeof s.signature === "string" ? s.signature : "", "base64");
-  if (sig.length !== 64 || !nacl.sign.detached.verify(new TextEncoder().encode(s.message), sig, key)) throw new Error("signature does not match this wallet");
+  // The app was called Airlock until December 2026: a page opened before the rename still signs the old name.
+  const signs = (message: string) => nacl.sign.detached.verify(new TextEncoder().encode(message), sig, key);
+  if (sig.length !== 64 || !(signs(s.message) || signs(s.message.replace(/^Airloft/, "Airlock")))) throw new Error("signature does not match this wallet");
 }
 
 /** Like verifyOwner, and each signature works once: `scope` remembers the newest one used. */

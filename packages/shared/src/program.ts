@@ -1,4 +1,4 @@
-// Hand-written client for the Airlock Anchor program (no Anchor TS dependency).
+// Hand-written client for the Airloft Anchor program (no Anchor TS dependency).
 // Discriminators follow Anchor: sha256("global:<ix>")[0..8], sha256("account:<Name>")[0..8], sha256("event:<Name>")[0..8].
 // They are checked against the generated IDL in tests (test/program.test.mjs).
 
@@ -88,7 +88,7 @@ export function pendingPda(programId: PublicKey, vault: PublicKey, nonce: bigint
   return PublicKey.findProgramAddressSync([te.encode("pending"), vault.toBytes(), n], programId)[0];
 }
 /**
- * A lane: the permanent address for paying one recipient through Airlock from any wallet. The recipient is part of
+ * A lane: the permanent address for paying one recipient through Airloft from any wallet. The recipient is part of
  * the address, so it can (and should) be computed on the user's own device instead of being taken from a server.
  */
 export function lanePda(programId: PublicKey, vault: PublicKey, recipient: PublicKey, kind: 0 | 1 = 0) {
@@ -141,7 +141,7 @@ export const PENDING_FILTER = { memcmp: { offset: 0, bytes: base58(ACC.Pending) 
 
 // ---------------------------------------------------------------- events
 
-export type AirlockEvent =
+export type AirloftEvent =
   | { name: "VaultCreated"; vault: PublicKey; owner: PublicKey; agent: PublicKey; guard: PublicKey; floorSecs: number; maxSecs: number }
   | { name: "PendingCreated"; pending: PublicKey; vault: PublicKey; owner: PublicKey; recipientOwner: PublicKey; mint: PublicKey; amount: bigint; nonce: bigint; kind: number; floorTs: number; maxTs: number; isSelf: boolean }
   | { name: "WindowChanged"; pending: PublicKey; oldTs: number; newTs: number; evidenceHash: Uint8Array; shortened: boolean }
@@ -149,7 +149,7 @@ export type AirlockEvent =
   | { name: "Released"; pending: PublicKey; recipientOwner: PublicKey; amount: bigint; cranker: PublicKey }
   | { name: "AgentRevoked"; vault: PublicKey };
 
-export function decodeEvent(data: Uint8Array): AirlockEvent | null {
+export function decodeEvent(data: Uint8Array): AirloftEvent | null {
   const r = new R(data);
   const d = data.slice(0, 8);
   r.skip(8);
@@ -163,8 +163,8 @@ export function decodeEvent(data: Uint8Array): AirlockEvent | null {
 }
 
 /** Parse "Program data: <base64>" lines from transaction logs. */
-export function eventsFromLogs(logs: string[]): AirlockEvent[] {
-  const out: AirlockEvent[] = [];
+export function eventsFromLogs(logs: string[]): AirloftEvent[] {
+  const out: AirloftEvent[] = [];
   for (const l of logs) {
     const m = /^Program data: (.+)$/.exec(l);
     if (!m) continue;
@@ -345,7 +345,7 @@ export function ixMemo(text: string, signer?: PublicKey) {
   });
 }
 
-export const AIRLOCK_ERRORS: Record<number, string> = {
+export const AIRLOFT_ERRORS: Record<number, string> = {
   6000: "BadSettings", 6001: "ZeroAmount", 6002: "BadKind", 6003: "InsufficientFunds", 6004: "UnsupportedToken",
   6005: "BadRecipient", 6006: "WindowClosed", 6007: "SelfWithdrawal", 6008: "BadTs", 6009: "NoEvidence",
   6010: "Unauthorized", 6011: "NotAPerson", 6012: "TooEarly", 6013: "Overflow", 6014: "AmountTooSmall", 6015: "BadRecipientAccount",

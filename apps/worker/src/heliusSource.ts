@@ -2,7 +2,7 @@
 // (getTransfersByAddress, searchAssets, getAssetBatch) instead of CoinGecko. Needs only DATA_RPC_URL.
 // Counterparties come back as wallet owners, SOL included, and history reaches back to the first transfer.
 
-import { sha256Hex, DAY, type CgTransferRow, type LifeRow } from "@airlock/shared";
+import { sha256Hex, DAY, type CgTransferRow, type LifeRow } from "@airloft/shared";
 import { DATA_RPC_URL } from "./env.js";
 import { checkCgBudget, freshCanary, logCall, now, rpcAge, toTransfers, type Ctx } from "./sources.js";
 import { fetchMs, fetchT, pause, runNow } from "./runtime.js";

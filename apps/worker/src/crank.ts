@@ -2,7 +2,7 @@
 // Hourly re-evaluation at minute :07 of in-air flights (≤6 CoinGecko calls each), plus evaluations planned for a moment.
 
 import { PublicKey } from "@solana/web3.js";
-import { isNativeMint, ixCreateAtaIdempotent, ixRelease } from "@airlock/shared";
+import { isNativeMint, ixCreateAtaIdempotent, ixRelease } from "@airloft/shared";
 import { flights, now, radio, retry } from "./db.js";
 import { CRANK, HEARTBEAT_URL, PROGRAM_ID } from "./env.js";
 import { chainNow, explainTxError, fetchPending, isForeignVault, isRejected, knownForeign, sendTx } from "./chain.js";

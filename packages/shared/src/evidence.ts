@@ -26,4 +26,4 @@ export function sha256Hex(text: string): string {
 }
 
 export const memoText = (pending: string, action: "shorten" | "extend" | "refund", hashHex: string) =>
-  `airlock:v1:${pending}:${action}:${hashHex}`;
+  `airloft:v1:${pending}:${action}:${hashHex}`;

@@ -1,7 +1,7 @@
 // Storage: flights, decisions, radio log, owner cache, telegram links, sampler, agent settings, run journal.
 // One SQL dialect, two drivers: node:sqlite (Node process, default) and the SQL storage of a Cloudflare
 // Durable Object (setDriver, see cf/). Nothing else in the worker knows which one is in use.
-import type { Decision, ExplanationCard, FlightDto, FlightStatus, RadioLine } from "@airlock/shared";
+import type { Decision, ExplanationCard, FlightDto, FlightStatus, RadioLine } from "@airloft/shared";
 import { DB_PATH } from "./env.js";
 
 export interface Stmt { run(...a: any[]): { changes: number | bigint }; get(...a: any[]): any; all(...a: any[]): any[] }
@@ -41,7 +41,7 @@ let driver: Db | null = null;
 /** Run the schema on a driver (idempotent) and add columns of older versions. */
 export function initSchema(d: Db): Db {
   for (const stmt of SCHEMA.split(/;\s*\n/).map((x) => x.trim()).filter(Boolean)) d.exec(stmt);
-  // Airlock started as USDC-only: rows from that time are USDC with 6 decimals.
+  // Airloft started as USDC-only: rows from that time are USDC with 6 decimals.
   for (const col of ["symbol TEXT DEFAULT 'USDC'", "decimals INTEGER DEFAULT 6", "next_eval_ts INTEGER", "from_lane INTEGER DEFAULT 0"]) {
     try { d.exec(`ALTER TABLE flights ADD COLUMN ${col}`); } catch { /* already there */ }
   }

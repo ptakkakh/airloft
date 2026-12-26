@@ -2,8 +2,8 @@
 // Tone: plain money language; the flight is only a quiet hint ("w drodze", "dotarł", "wrócił do Ciebie").
 
 import { createHash, timingSafeEqual } from "node:crypto";
-import { DECISION_COPY, HYPOTHESIS_COPY, STATUS_COPY, VOCAB, type Lang } from "@airlock/shared/copy";
-import type { Decision, Hypothesis, WarningLevel } from "@airlock/shared";
+import { DECISION_COPY, HYPOTHESIS_COPY, STATUS_COPY, VOCAB, type Lang } from "@airloft/shared/copy";
+import type { Decision, Hypothesis, WarningLevel } from "@airloft/shared";
 
 export type { Lang };
 /** Always a plain link. A web_app button would make this a Mini App, and Telegram lets Mini Apps use only TON wallets. */
@@ -27,7 +27,7 @@ export interface DecisionNotify {
 export interface StatusNotify {
   type: "landed" | "returned" | "cancelled";
   pending: string; owner: string; recipient: string; amount: number; symbol?: string; tx?: string | null; label?: string | null;
-  /** paid through a protected address: the money came back to the wallet, not into Airlock */
+  /** paid through a protected address: the money came back to the wallet, not into Airloft */
   fromLane?: boolean;
   chats?: ChatRef[];
 }
@@ -56,7 +56,7 @@ export const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, 
 
 const STABLES = new Set(["USDC", "USDT"]);
 
-/** "400 USDC", "0,25 SOL". Notifications from before Airlock took other tokens carry no symbol: those were USDC. */
+/** "400 USDC", "0,25 SOL". Notifications from before Airloft took other tokens carry no symbol: those were USDC. */
 export function money(amount: number, lang: Lang, symbol = "USDC"): string {
   const n = Number.isFinite(amount) ? amount : 0;
   const digits = STABLES.has(symbol) ? 2 : Math.abs(n) >= 1 ? 4 : 6;
@@ -175,25 +175,25 @@ export function formatFlights(list: FlightLite[], lang: Lang, nowTs = Math.floor
 
 export const TEXT = {
   pl: {
-    welcome: "Airlock chroni przelewy do obcych osób (SOL, USDC i inne tokeny): przez chwilę da się je cofnąć, a agent sprawdza historię portfela odbiorcy.\n\nŻeby dostawać tu powiadomienia, połącz Telegram w Airlock → Ustawienia.",
+    welcome: "Airloft chroni przelewy do obcych osób (SOL, USDC i inne tokeny): przez chwilę da się je cofnąć, a agent sprawdza historię portfela odbiorcy.\n\nŻeby dostawać tu powiadomienia, połącz Telegram w Airloft → Ustawienia.",
     linked: (o: string) => `Połączono z portfelem <code>${short(o)}</code>. Napiszę, gdy agent oceni przelew, gdy dotrze albo wróci do Ciebie.`,
-    claimErr: { unknown: "Ten kod nie działa. Wygeneruj nowy w Airlock → Ustawienia.", used: "Ten kod był już użyty. Wygeneruj nowy w Airlock → Ustawienia.", expired: "Kod wygasł (ważny 15 minut). Wygeneruj nowy w Airlock → Ustawienia.", down: "Nie mogę teraz połączyć się z Airlock. Spróbuj za chwilę." },
-    notLinked: "Ten czat nie jest połączony z żadnym portfelem. Połącz go w Airlock → Ustawienia.",
+    claimErr: { unknown: "Ten kod nie działa. Wygeneruj nowy w Airloft → Ustawienia.", used: "Ten kod był już użyty. Wygeneruj nowy w Airloft → Ustawienia.", expired: "Kod wygasł (ważny 15 minut). Wygeneruj nowy w Airloft → Ustawienia.", down: "Nie mogę teraz połączyć się z Airloft. Spróbuj za chwilę." },
+    notLinked: "Ten czat nie jest połączony z żadnym portfelem. Połącz go w Airloft → Ustawienia.",
     unlinked: "Odłączono. Nie będę już wysyłać powiadomień.",
     langSet: "Język: polski.",
     langUsage: "Użycie: /lang pl albo /lang en",
-    help: "/status — przelewy w drodze\n/unlink — odłącz ten czat\n/lang pl|en — język\n/help — pomoc\n\nBot tylko informuje. Nie podpisuje niczego za Ciebie — przelew cofasz w Airlock.",
+    help: "/status — przelewy w drodze\n/unlink — odłącz ten czat\n/lang pl|en — język\n/help — pomoc\n\nBot tylko informuje. Nie podpisuje niczego za Ciebie — przelew cofasz w Airloft.",
     open: VOCAB.pl.boarding,
   },
   en: {
-    welcome: "Airlock protects sends to strangers (SOL, USDC and other tokens): for a while they stay reversible, and an AI agent checks the recipient’s wallet history.\n\nTo get notifications here, link Telegram in Airlock → Settings.",
+    welcome: "Airloft protects sends to strangers (SOL, USDC and other tokens): for a while they stay reversible, and an AI agent checks the recipient’s wallet history.\n\nTo get notifications here, link Telegram in Airloft → Settings.",
     linked: (o: string) => `Linked to wallet <code>${short(o)}</code>. I'll message you when the agent rates a send, when it arrives or comes back to you.`,
-    claimErr: { unknown: "This code doesn't work. Create a new one in Airlock → Settings.", used: "This code was already used. Create a new one in Airlock → Settings.", expired: "The code expired (valid for 15 minutes). Create a new one in Airlock → Settings.", down: "Can't reach Airlock right now. Try again in a moment." },
-    notLinked: "This chat isn't linked to a wallet. Link it in Airlock → Settings.",
+    claimErr: { unknown: "This code doesn't work. Create a new one in Airloft → Settings.", used: "This code was already used. Create a new one in Airloft → Settings.", expired: "The code expired (valid for 15 minutes). Create a new one in Airloft → Settings.", down: "Can't reach Airloft right now. Try again in a moment." },
+    notLinked: "This chat isn't linked to a wallet. Link it in Airloft → Settings.",
     unlinked: "Unlinked. No more notifications here.",
     langSet: "Language: English.",
     langUsage: "Usage: /lang pl or /lang en",
-    help: "/status — sends on the way\n/unlink — unlink this chat\n/lang pl|en — language\n/help — help\n\nThe bot only informs. It never signs anything for you — you cancel a send in Airlock.",
+    help: "/status — sends on the way\n/unlink — unlink this chat\n/lang pl|en — language\n/help — help\n\nThe bot only informs. It never signs anything for you — you cancel a send in Airloft.",
     open: VOCAB.en.boarding,
   },
 } as const;

@@ -2,9 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { PublicKey } from "@solana/web3.js";
-import { IX, ACC, EV, PENDING_SIZE, AIRLOCK_ERRORS, ixCreatePending, ixRelease, ixRefund, ixOpenLane, ixRescueLane, lanePda, vaultPda, decodePending, decodeVault, PENDING_FILTER, toUnits, fromUnits, NATIVE_MINT, ata } from "../dist/index.js";
+import { IX, ACC, EV, PENDING_SIZE, AIRLOFT_ERRORS, ixCreatePending, ixRelease, ixRefund, ixOpenLane, ixRescueLane, lanePda, vaultPda, decodePending, decodeVault, PENDING_FILTER, toUnits, fromUnits, NATIVE_MINT, ata } from "../dist/index.js";
 
-const idlPath = new URL("../../../chain/artifacts/airlock.idl.json", import.meta.url);
+const idlPath = new URL("../../../chain/artifacts/airloft.idl.json", import.meta.url);
 const camel = (s) => s.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
 
 test("client discriminators match the generated IDL", { skip: !existsSync(idlPath) }, () => {
@@ -24,7 +24,7 @@ test("client account lists and error codes match the generated IDL", { skip: !ex
   assert.equal(ixRefund(P, { signer: k, vault: k, owner: k, pending: k, mint: k }).keys.length, n("refund"));
   assert.equal(ixOpenLane(P, { payer: k, vault: k, recipient: k, kind: 0, mint: k, laneNonce: 0n }).ix.keys.length, n("open_lane"));
   assert.equal(ixRescueLane(P, { owner: k, recipient: k, kind: 0, mint: k }).keys.length, n("rescue_lane"));
-  for (const e of idl.errors) assert.equal(AIRLOCK_ERRORS[e.code], e.name[0].toUpperCase() + e.name.slice(1), String(e.code));
+  for (const e of idl.errors) assert.equal(AIRLOFT_ERRORS[e.code], e.name[0].toUpperCase() + e.name.slice(1), String(e.code));
 });
 
 test("SOL release pays the wallet itself; tokens go to the recipient's ATA", () => {

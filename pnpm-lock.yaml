@@ -17,7 +17,7 @@ importers:
 
   apps/bot:
     dependencies:
-      '@airlock/shared':
+      '@airloft/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       grammy:
@@ -33,7 +33,7 @@ importers:
 
   apps/web:
     dependencies:
-      '@airlock/shared':
+      '@airloft/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@solana/wallet-adapter-base':
@@ -79,7 +79,7 @@ importers:
 
   apps/worker:
     dependencies:
-      '@airlock/shared':
+      '@airloft/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@hono/node-server':
@@ -110,7 +110,7 @@ importers:
 
   chain:
     dependencies:
-      '@airlock/shared':
+      '@airloft/shared':
         specifier: workspace:*
         version: link:../packages/shared
       '@solana/web3.js':

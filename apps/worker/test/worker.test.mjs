@@ -1,6 +1,6 @@
 // Pure / offline tests for the worker: normalisation, budget enforcement, degradation ⇒ never refund,
 // decision → on-chain action mapping, and the HTTP API contract against an in-memory SQLite db.
-// run: pnpm --filter @airlock/worker test   (compiles to dist/ first)
+// run: pnpm --filter @airloft/worker test   (compiles to dist/ first)
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { Keypair } from "@solana/web3.js";
@@ -21,7 +21,7 @@ before(async () => {
   A = await import("../dist/agent.js");
   API = await import("../dist/api.js");
   DB = await import("../dist/db.js");
-  shared = await import("@airlock/shared");
+  shared = await import("@airloft/shared");
 });
 
 const pk = () => Keypair.generate().publicKey.toBase58();
@@ -207,6 +207,14 @@ test("evidence hash is stable and covers the decision", () => {
 });
 
 // ------------------------------------------------------------------ API contract
+
+test("a request signed under the old app name still counts, any other text does not", async () => {
+  const { verifyOwner } = await import("../dist/signed.js");
+  const kp = Keypair.generate(), owner = kp.publicKey.toBase58(), ts = wall(), message = shared.telegramLinkMessage({ owner, ts });
+  assert.match(message, /^Airloft: /);
+  for (const text of [message, message.replace("Airloft", "Airlock")]) verifyOwner({ owner, ts, message, signature: sign(kp, text) });
+  assert.throws(() => verifyOwner({ owner, ts, message, signature: sign(kp, message.replace("Airloft", "Other")) }), /does not match/);
+});
 
 test("API contract (in-memory db)", async () => {
   const enq = [];

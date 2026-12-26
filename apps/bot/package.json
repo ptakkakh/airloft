@@ -1,5 +1,5 @@
 {
-  "name": "@airlock/bot",
+  "name": "@airloft/bot",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "test": "tsc -p tsconfig.json && node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@airlock/shared": "workspace:*",
+    "@airloft/shared": "workspace:*",
     "grammy": "^1.48.0"
   },
   "devDependencies": {

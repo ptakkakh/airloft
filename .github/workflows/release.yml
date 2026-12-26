@@ -49,17 +49,17 @@ jobs:
             section "New" "feat"
             section "Fixes" "fix|perf"
             if [ "$deps" -gt 0 ]; then printf '%s dependency updates.\n\n' "$deps"; fi
-            printf '### Try it\n[Open Airlock](%s) to send test money on Solana devnet, or [run it locally](https://github.com/%s/blob/%s/README.md#run-it-locally). Devnet only, not audited.\n\n' "$SITE" "$REPO" "$TAG"
+            printf '### Try it\n[Open Airloft](%s) to send test money on Solana devnet, or [run it locally](https://github.com/%s/blob/%s/README.md#run-it-locally). Devnet only, not audited.\n\n' "$SITE" "$REPO" "$TAG"
             printf '### Check the evidence\nThe attached archive holds every recorded decision and a standalone verifier: extract it and run `node scripts/verify-evidence.mjs`.\n\n'
             if [ -n "$prev" ]; then printf '[All changes since %s](https://github.com/%s/compare/%s...%s)\n' "$prev" "$REPO" "$prev" "$TAG"; fi
           } > notes.md
           cat notes.md
       - name: Pack the decision evidence and its verifier
         run: |
-          git ls-files evidence/decisions scripts/verify-evidence.mjs | zip -q "airlock-evidence-${TAG}.zip" -@
-          unzip -l "airlock-evidence-${TAG}.zip" | tail -1
+          git ls-files evidence/decisions scripts/verify-evidence.mjs | zip -q "airloft-evidence-${TAG}.zip" -@
+          unzip -l "airloft-evidence-${TAG}.zip" | tail -1
       - name: Publish the release
         run: |
           subject=""; if [ "$(git cat-file -t "$TAG")" = tag ]; then subject="$(git tag -l --format='%(contents:subject)' "$TAG")"; fi
-          case "$subject" in ""|"$TAG") title="Airlock ${TAG}" ;; *) title="Airlock ${TAG} - ${subject}" ;; esac
-          gh release create "$TAG" --repo "$REPO" --verify-tag --title "$title" --notes-file notes.md "airlock-evidence-${TAG}.zip"
+          case "$subject" in ""|"$TAG") title="Airloft ${TAG}" ;; *) title="Airloft ${TAG} - ${subject}" ;; esac
+          gh release create "$TAG" --repo "$REPO" --verify-tag --title "$title" --notes-file notes.md "airloft-evidence-${TAG}.zip"

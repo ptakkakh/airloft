@@ -18,7 +18,7 @@ const STEPS: { target: string; title: Key; body: Key }[] = [
   { target: "people", title: "tourPeopleT", body: "tourPeopleB" },
 ];
 
-export const TOUR_EVENT = "airlock:tour";
+export const TOUR_EVENT = "airloft:tour";
 
 const find = (name: string) => document.querySelector<HTMLElement>(`[data-tour="${name}"]`);
 

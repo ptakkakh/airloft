@@ -80,7 +80,7 @@ function HangarInner() {
   // what is on the way and what came back, for the token on screen
   const inAir = h.flights.filter((f) => f.status === "in_air" && f.mint === asset?.mint);
   const onTheWay = inAir.reduce((sum, f) => sum + f.amount, 0);
-  // Airlock sends and plain wallet transfers, newest first, in one list.
+  // Airloft sends and plain wallet transfers, newest first, in one list.
   const activity = [
     ...h.flights.map((f) => ({ ts: f.createdTs, key: f.pending, node: <FlightItem key={f.pending} f={f} /> })),
     ...plain.map((w) => ({ ts: w.ts, key: w.sig, node: <WalletTransferItem key={w.sig} w={w} /> })),

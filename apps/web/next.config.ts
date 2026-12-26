@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  transpilePackages: ["@airlock/shared"],
+  transpilePackages: ["@airloft/shared"],
   // a production build can sit next to the dev server's .next (NEXT_DIST_DIR=.next-prod)
   distDir: process.env.NEXT_DIST_DIR || ".next",
   reactStrictMode: true,

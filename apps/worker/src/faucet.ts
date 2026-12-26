@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Keypair, LAMPORTS_PER_SOL, PublicKey, SystemProgram, TransactionInstruction } from "@solana/web3.js";
-import { ata, ixCreateAtaIdempotent, TOKEN_PROGRAM_ID } from "@airlock/shared";
+import { ata, ixCreateAtaIdempotent, TOKEN_PROGRAM_ID } from "@airloft/shared";
 import { CLUSTER, CRANK, IS_TEST, USDC_MINT } from "./env.js";
 import { conn, confirmSig, sendTx } from "./chain.js";
 import { kv } from "./db.js";

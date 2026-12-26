@@ -1,5 +1,6 @@
-# Airlock worker on Cloudflare: one Durable Object (SQL storage) = API + agent runs + crank.
-# Deploy: pnpm --filter @airlock/worker run cf:deploy   (secrets: see deploy/cloudflare.md)
+# Airloft worker on Cloudflare: one Durable Object (SQL storage) = API + agent runs + crank.
+# Deploy: pnpm --filter @airloft/worker run cf:deploy   (secrets: see deploy/cloudflare.md)
+# Old app name on purpose: a new worker name would start an empty database.
 name = "airlock-worker"
 main = "src/cf/index.ts"
 compatibility_date = "2026-12-01"

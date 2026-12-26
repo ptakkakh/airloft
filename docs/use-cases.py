@@ -30,7 +30,7 @@ DEPS = [("send", "check", "include"), ("check", "history", "include"), ("why", "
 
 TEXT = {
     "en": {
-        "title": "Airlock",
+        "title": "Airloft",
         "sender": "Sender", "tg": "Telegram", "cg": "Wallet data", "agent": "AI agent", "crank": "Crank (timer)", "recipient": "Recipient",
         "connect": "Connect a wallet", "limits": "Set wait limits", "send": "Send SOL or a token", "track": "Track a transfer",
         "why": "See why: checks, evidence", "cancel": "Cancel before it arrives", "model": "Choose the AI model", "telegram": "Get alerts in Telegram",
@@ -38,7 +38,7 @@ TEXT = {
         "evidence": "Write evidence hash", "release": "Release when time is up", "status": "See transfer status",
     },
     "pl": {
-        "title": "Airlock",
+        "title": "Airloft",
         "sender": "Nadawca", "tg": "Telegram", "cg": "Dane portfela", "agent": "Agent AI", "crank": "Crank (zegar)", "recipient": "Odbiorca",
         "connect": "Podłącz portfel", "limits": "Ustaw limity czekania", "send": "Wyślij SOL lub token", "track": "Śledź przelew",
         "why": "Zobacz uzasadnienie", "cancel": "Cofnij przed dotarciem", "model": "Wybierz model AI", "telegram": "Powiadomienia w Telegramie",

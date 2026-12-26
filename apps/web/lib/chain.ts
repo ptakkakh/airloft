@@ -5,9 +5,9 @@ import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { PublicKey, SystemProgram, Transaction, type ParsedAccountData, type ParsedInstruction, type TransactionInstruction } from "@solana/web3.js";
 import {
   ata, decodePending, decodeVault, fromUnits, isNativeMint, ixCreateAtaIdempotent, ixCreatePending, ixInitVault, ixOpenLane, ixOwnerOnly, ixRefund,
-  ixsWrapSol, ixTransferChecked, lanePda, tokenInfo, toHex, toUnits, vaultPda, AIRLOCK_ERRORS, NATIVE_MINT, PENDING_FILTER, TOKEN_PROGRAM_ID,
+  ixsWrapSol, ixTransferChecked, lanePda, tokenInfo, toHex, toUnits, vaultPda, AIRLOFT_ERRORS, NATIVE_MINT, PENDING_FILTER, TOKEN_PROGRAM_ID,
   type FlightDto, type PendingAccount, type TokenInfo, type VaultAccount,
-} from "@airlock/shared";
+} from "@airloft/shared";
 import { CLUSTER, DEFAULT_MINT, PROGRAM_ID, TOKENS } from "./config";
 import type { Key } from "./i18n";
 import { api } from "./api";
@@ -40,7 +40,7 @@ export function explainError(e: unknown): Key {
   if (/api key|apiKey|sk-or-/i.test(s)) return "badKey";
   if (/model id|invalid model/i.test(s)) return "badModel";
   const code = /custom program error: 0x([0-9a-f]+)/i.exec(s);
-  const name = code && AIRLOCK_ERRORS[parseInt(code[1]!, 16)];
+  const name = code && AIRLOFT_ERRORS[parseInt(code[1]!, 16)];
   if (name && Object.hasOwn(programMessages, name)) return programMessages[name as keyof typeof programMessages];
   return "failed";
 }
@@ -145,13 +145,13 @@ export function useSendTx() {
   );
 }
 
-/** A plain wallet transfer that did not go through Airlock: shown, never protected. */
-export interface WalletTransfer { sig: string; ts: number; amount: number; symbol: string; decimals: number; counterparty: string | null; airlock: boolean }
+/** A plain wallet transfer that did not go through Airloft: shown, never protected. */
+export interface WalletTransfer { sig: string; ts: number; amount: number; symbol: string; decimals: number; counterparty: string | null; airloft: boolean }
 
 // Parsed transactions never change: read each one once (public RPCs rate-limit hard).
 const seen = new Map<string, WalletTransfer | null>();
 
-/** Recent SOL and token transfers of the wallet that don't touch the Airlock program. Swaps and other
+/** Recent SOL and token transfers of the wallet that don't touch the Airloft program. Swaps and other
  *  transactions that move more than one asset are not transfers and are left out. */
 export async function walletTransfers(conn: Connection, owner: PublicKey, limit = 10): Promise<WalletTransfer[]> {
   // the wallet address sees SOL and outgoing tokens; incoming tokens only touch the token account
@@ -170,7 +170,7 @@ export async function walletTransfers(conn: Connection, owner: PublicKey, limit 
     if (!tx?.meta) return; // not cached: try again next time
     seen.set(sig, null);
     const keys = tx.transaction.message.accountKeys.map((k) => k.pubkey.toBase58());
-    if (keys.includes(program)) return; // Airlock's own sends are listed from the program
+    if (keys.includes(program)) return; // Airloft's own sends are listed from the program
     const moves: Omit<WalletTransfer, "sig" | "ts">[] = [];
     // SOL: plain system transfers from or to this wallet
     let lamports = 0, solOther: string | null = null;
@@ -182,7 +182,7 @@ export async function walletTransfers(conn: Connection, owner: PublicKey, limit 
     }
     if (lamports) {
       const into = solOther === vaultWsol ? vault : solOther;
-      moves.push({ amount: lamports / 1e9, symbol: "SOL", decimals: 9, counterparty: into, airlock: into === vault });
+      moves.push({ amount: lamports / 1e9, symbol: "SOL", decimals: 9, counterparty: into, airloft: into === vault });
     }
     // tokens: the change of this wallet's balance per mint (wrapped SOL is SOL, counted above)
     const mints = new Set([...(tx.meta.preTokenBalances ?? []), ...(tx.meta.postTokenBalances ?? [])].map((b) => b.mint).filter((m) => m !== NATIVE_MINT));
@@ -194,8 +194,8 @@ export async function walletTransfers(conn: Connection, owner: PublicKey, limit 
       const decimals = bal(tx.meta.postTokenBalances)[0]?.uiTokenAmount.decimals ?? bal(tx.meta.preTokenBalances)[0]?.uiTokenAmount.decimals ?? 0;
       const other = bal(raw < 0n ? tx.meta.postTokenBalances : tx.meta.preTokenBalances).find((b) => b.owner && b.owner !== me)?.owner
         ?? bal(tx.meta.postTokenBalances).find((b) => b.owner && b.owner !== me)?.owner ?? null;
-      // A plain transfer to or from your own Airlock account is a move between your accounts, not a payment.
-      moves.push({ amount: Number(raw) / 10 ** decimals, symbol: tokenFor(mint).symbol, decimals, counterparty: other, airlock: other === vault });
+      // A plain transfer to or from your own Airloft account is a move between your accounts, not a payment.
+      moves.push({ amount: Number(raw) / 10 ** decimals, symbol: tokenFor(mint).symbol, decimals, counterparty: other, airloft: other === vault });
     }
     if (moves.length === 1) seen.set(sig, { sig, ts: tx.blockTime ?? 0, ...moves[0]! });
   });
@@ -223,10 +223,10 @@ export function useWalletTransfers(): WalletTransfer[] & { loaded?: boolean } {
   return Object.assign([...(items ?? [])], { loaded: items !== null });
 }
 
-/** A token with what the wallet holds and what came back to Airlock. */
+/** A token with what the wallet holds and what came back to Airloft. */
 export interface Asset extends TokenInfo {
   wallet: number;
-  /** in the Airlock vault (cancelled or returned sends), ready to send again or move to the wallet */
+  /** in the Airloft vault (cancelled or returned sends), ready to send again or move to the wallet */
   vault: number;
   priceUsd: number | null;
 }
@@ -366,7 +366,7 @@ export function useHangar(): HangarState {
   return { ...state, stalled, refresh };
 }
 
-export function useAirlockActions() {
+export function useAirloftActions() {
   const { publicKey } = useWallet();
   const { connection } = useConnection();
   const send = useSendTx();
@@ -385,7 +385,7 @@ export function useAirlockActions() {
     /** One signature: move the money out of the wallet and start the held transfer, in one transaction, so either
      *  the money is held or nothing moved. A cancelled transfer goes straight back to the wallet: the money enters
      *  through the recipient's lane (see open_lane), which the program always returns to the owner's wallet.
-     *  Only a send that needs money lying in Airlock, or an older program, goes through the vault.
+     *  Only a send that needs money lying in Airloft, or an older program, goes through the vault.
      *  `amount` is the typed decimal string, converted exactly (no float rounding of e.g. 0.1 SOL). */
     async takeOff(recipient: PublicKey, amount: string, kind: 0 | 1, token: TokenInfo) {
       const owner = need();

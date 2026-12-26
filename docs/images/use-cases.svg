@@ -2,7 +2,7 @@
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M1 1 11 6 1 11" fill="none" stroke="#52698b" stroke-width="1.6"/></marker></defs>
 <rect width="1400" height="910" rx="22" fill="#fff"/>
 <rect x="250" y="40" width="900" height="840" rx="14" fill="none" stroke="#071f50" stroke-width="2"/>
-<text x="272" y="72" font-size="18" font-weight="700" fill="#071f50">Airlock</text>
+<text x="272" y="72" font-size="18" font-weight="700" fill="#071f50">Airloft</text>
 <line x1="140" y1="432" x2="348.0" y2="138.0" stroke="#071f50" stroke-width="1.6"/>
 <line x1="140" y1="432" x2="348.0" y2="226.0" stroke="#071f50" stroke-width="1.6"/>
 <line x1="140" y1="432" x2="348.0" y2="314.0" stroke="#071f50" stroke-width="1.6"/>

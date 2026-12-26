@@ -2,7 +2,7 @@
 type Cue = "open" | "close" | "keeper" | "cloud" | "select" | "next" | "back" |
   "setup" | "key" | "success" | "return" | "error";
 
-const storageKey = "airlock.sound";
+const storageKey = "airloft.sound";
 let enabled = true;
 let context: AudioContext | undefined;
 let wind: AudioBuffer | undefined;

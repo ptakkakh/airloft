@@ -23,6 +23,7 @@ export interface LlmConfig { apiKey: string; model: string; source: "server" | "
 
 // ------------------------------------------------------------------ key encryption at rest
 
+// The old app name stays here: changing it would make every stored key unreadable.
 const aesKey = createHash("sha256").update(`airlock-settings:${SECRET}`).digest();
 function seal(plain: string): string {
   const iv = randomBytes(12);
@@ -66,7 +67,7 @@ export function resolveLlm(owner: string | null): LlmConfig | null {
 
 /** Must match apps/web/lib/api.ts agentSettingsMessage byte for byte. */
 export const settingsMessage = (o: { owner: string; model: string; key: string; ts: number }) =>
-  `Airlock agent settings\nowner: ${o.owner}\nmodel: ${o.model}\nkey: ${o.key}\nts: ${o.ts}`;
+  `Airloft agent settings\nowner: ${o.owner}\nmodel: ${o.model}\nkey: ${o.key}\nts: ${o.ts}`;
 
 const MODEL_RE = /^[a-z0-9][a-z0-9._-]*\/[a-zA-Z0-9._:-]+$/;
 
@@ -114,8 +115,8 @@ export async function chat(cfg: LlmConfig, body: { messages: ChatMessage[]; tool
     headers: {
       authorization: `Bearer ${cfg.apiKey}`,
       "content-type": "application/json",
-      "x-title": "Airlock",
-      "http-referer": process.env.WEB_APP_URL || "https://github.com/airlock",
+      "x-title": "Airloft",
+      "http-referer": process.env.WEB_APP_URL || "https://github.com/ptakkakh/airlock",
     },
     body: JSON.stringify({
       model: cfg.model,

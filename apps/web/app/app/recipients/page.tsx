@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { INSTANT_LIMITS, type RecipientView } from "@airlock/shared";
+import { INSTANT_LIMITS, type RecipientView } from "@airloft/shared";
 import { PublicKey } from "@solana/web3.js";
 import { MotionDialog, Reveal } from "@/components/Motion";
 import { ConnectGate, TopBar, useVaultOrHome } from "@/components/Shell";

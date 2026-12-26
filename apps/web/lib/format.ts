@@ -1,4 +1,4 @@
-import type { Lang } from "@airlock/shared/copy";
+import type { Lang } from "@airloft/shared/copy";
 
 const STABLE_SYMBOLS = new Set(["USDC", "USDT"]);
 export const isStable = (symbol?: string) => !!symbol && STABLE_SYMBOLS.has(symbol);

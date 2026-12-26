@@ -131,4 +131,4 @@ export const T = {
 } as const;
 
 export const COINGECKO_ATTRIBUTION = "Powered by CoinGecko API";
-export const COINGECKO_URL = "https://www.coingecko.com/en/api/?utm_source=airlock&utm_medium=referral";
+export const COINGECKO_URL = "https://www.coingecko.com/en/api/?utm_source=airloft&utm_medium=referral";

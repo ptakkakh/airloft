@@ -5,7 +5,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { streamSSE } from "hono/streaming";
 import { PublicKey } from "@solana/web3.js";
-import { cleanLabel, laneMessage, telegramLinkMessage, transferDetailsMessage, type RadioLine } from "@airlock/shared";
+import { cleanLabel, laneMessage, telegramLinkMessage, transferDetailsMessage, type RadioLine } from "@airloft/shared";
 import { db, evidenceStore, flights, kv, lanes, now, radio, telegram, type LaneRow } from "./db.js";
 import { isChecked, type CheckRequest, type CheckResult } from "./check.js";
 import { addLane } from "./lanes.js";
@@ -166,7 +166,7 @@ export function createApp(deps: ApiDeps) {
     const sig = typeof b.sig === "string" ? b.sig.slice(0, 100) : undefined;
     for (let i = 0; i < 6; i++) {
       const r = await deps.upsertFromChain(b.pending, sig);
-      if (r.foreign) return c.json({ ok: false, error: "this Airlock account uses another agent" }, 409);
+      if (r.foreign) return c.json({ ok: false, error: "this Airloft account uses another agent" }, 409);
       if (r.found) return c.json({ ok: true, isNew: r.isNew });
       await sleep(700);
     }

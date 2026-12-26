@@ -33,14 +33,14 @@ done
 command -v netfilter-persistent >/dev/null && netfilter-persistent save || true
 
 # Build
-sudo -u "$APP_USER" bash -lc "cd '$APP_DIR' && corepack pnpm install --frozen-lockfile --filter @airlock/worker... --filter @airlock/bot... && corepack pnpm --filter @airlock/shared --filter @airlock/worker --filter @airlock/bot build"
+sudo -u "$APP_USER" bash -lc "cd '$APP_DIR' && corepack pnpm install --frozen-lockfile --filter @airloft/worker... --filter @airloft/bot... && corepack pnpm --filter @airloft/shared --filter @airloft/worker --filter @airloft/bot build"
 
 # Services
 for svc in worker bot; do
-  sed -e "s#__DIR__#$APP_DIR#g" -e "s#__USER__#$APP_USER#g" "$APP_DIR/deploy/airlock-$svc.service" > "/etc/systemd/system/airlock-$svc.service"
+  sed -e "s#__DIR__#$APP_DIR#g" -e "s#__USER__#$APP_USER#g" "$APP_DIR/deploy/airloft-$svc.service" > "/etc/systemd/system/airloft-$svc.service"
 done
 sed "s#__HOST__#$HOST#g" "$APP_DIR/deploy/Caddyfile" > /etc/caddy/Caddyfile
 systemctl daemon-reload
-systemctl enable --now airlock-worker airlock-bot
+systemctl enable --now airloft-worker airloft-bot
 systemctl restart caddy
 echo "Done: https://$HOST/health"

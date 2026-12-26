@@ -9,12 +9,12 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { ConnectGate, TopBar, useVaultOrHome } from "@/components/Shell";
 import { Skeleton } from "@/components/Skeleton";
 import { Shield, Telegram, Tower } from "@/components/icons";
-import { explainError, useAirlockActions, useHangar } from "@/lib/chain";
+import { explainError, useAirloftActions, useHangar } from "@/lib/chain";
 import { useT, type Key } from "@/lib/i18n";
 import { short } from "@/lib/format";
 import { api } from "@/lib/api";
 import { signText } from "@/lib/sign";
-import { telegramLinkMessage } from "@airlock/shared";
+import { telegramLinkMessage } from "@airloft/shared";
 import { solscanAccount } from "@/lib/config";
 import { AgentSettingsCard } from "@/components/AgentSettings";
 
@@ -32,7 +32,7 @@ function Inner() {
   const { t, duration, lang } = useT();
   const h = useHangar();
   const { publicKey, signMessage } = useWallet();
-  const actions = useAirlockActions();
+  const actions = useAirloftActions();
   const [msg, setMsg] = useState<Key | null>(null);
   const [link, setLink] = useState<{ code: string; url: string | null } | null>(null);
   const [linking, setLinking] = useState(false);

@@ -7,7 +7,7 @@ import { PublicKey, type TransactionInstruction } from "@solana/web3.js";
 import {
   ata, buildCard, evaluate, evidenceHash, fromHex, isNativeMint, ixCreateAtaIdempotent, ixMemo, ixRefund, ixWindow, mainnetMintOf, memoText, validateLlmText, DECISION_COPY, HYPOTHESIS_COPY, T,
   type CallLog, type Decision, type Evidence, type FlightDto, type GateResult, type Observation, type PendingAccount,
-} from "@airlock/shared";
+} from "@airloft/shared";
 import { evidenceStore, flights, kv, now, radio } from "./db.js";
 import { runNow } from "./runtime.js";
 import { AGENT, CLUSTER, COINGECKO_API_KEY, DATA_SOURCE, EVIDENCE_DIR, PROGRAM_ID } from "./env.js";
@@ -146,7 +146,7 @@ export async function runDecision(pending: string, mode: "full" | "recheck", pro
     return null;
   }
   if (await isForeignVault(row.vault)) {
-    radio.push({ pending, ts: now(), kind: "error", text: "This Airlock account uses another agent — not evaluated here." });
+    radio.push({ pending, ts: now(), kind: "error", text: "This Airloft account uses another agent — not evaluated here." });
     return null;
   }
   if (acc.releaseTs !== row.release_ts) flights.setRelease(pending, acc.releaseTs);
@@ -233,7 +233,7 @@ async function signAction(pending: string, f: FlightDto, acc: PendingAccount, ac
   if (!AGENT) { push("error", "No agent key configured — decision recorded off-chain only."); return null; }
   const vaultAgent = await fetchVaultAgent(f.vault);
   if (vaultAgent !== AGENT.publicKey.toBase58()) {
-    push("error", `This Airlock account's agent is ${vaultAgent ? vaultAgent.slice(0, 6) + "…" : "revoked"}, not this one — decision recorded off-chain only.`);
+    push("error", `This Airloft account's agent is ${vaultAgent ? vaultAgent.slice(0, 6) + "…" : "revoked"}, not this one — decision recorded off-chain only.`);
     return null;
   }
   const vault = new PublicKey(f.vault), pk = new PublicKey(pending), agent = AGENT.publicKey;
@@ -259,7 +259,7 @@ async function signAction(pending: string, f: FlightDto, acc: PendingAccount, ac
     if (action.kind === "shorten" || action.kind === "extend") flights.setRelease(pending, action.newTs, sig);
     else if (action.kind === "refund") flights.setStatus(pending, "returned", sig);
     else flights.setTx(pending, sig); // not the status: the transfer may have ended while we waited
-    const what = action.kind === "memo" ? "Evidence anchored on-chain (Memo)" : action.kind === "refund" ? `Returned to ${acc.fromLane ? "the sender's wallet" : "Airlock"}` : `Protection time ${action.kind === "shorten" ? "shortened" : "extended"}, arrives ${new Date(((action as { newTs: number }).newTs) * 1000).toISOString().slice(11, 19)} UTC`;
+    const what = action.kind === "memo" ? "Evidence anchored on-chain (Memo)" : action.kind === "refund" ? `Returned to ${acc.fromLane ? "the sender's wallet" : "Airloft"}` : `Protection time ${action.kind === "shorten" ? "shortened" : "extended"}, arrives ${new Date(((action as { newTs: number }).newTs) * 1000).toISOString().slice(11, 19)} UTC`;
     push("tx", `${what} · tx ${sig.slice(0, 8)}…`, { sig, action: action.kind, evidenceHash: hex });
     return sig;
   } catch (e) {

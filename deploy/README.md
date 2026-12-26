@@ -1,4 +1,4 @@
-# Deploying Airlock
+# Deploying Airloft
 
 The worker and the bot now run on Cloudflare, which needs no server: see [cloudflare.md](cloudflare.md). The rest of this page describes the alternative, an always-on Linux server, and the Vercel part (which applies to both).
 
@@ -61,7 +61,7 @@ bash deploy/ship.sh ubuntu@<server-ip> <hostname>   # first time: installs Node 
 bash deploy/ship.sh ubuntu@<server-ip>              # later: update and restart
 ```
 
-Check: `curl https://<hostname>/health`. Logs: `ssh ubuntu@<server-ip> journalctl -u airlock-worker -f` (and `airlock-bot`).
+Check: `curl https://<hostname>/health`. Logs: `ssh ubuntu@<server-ip> journalctl -u airloft-worker -f` (and `airloft-bot`).
 
 ## 2. Web app (Vercel)
 
@@ -84,5 +84,5 @@ Check: `curl https://<hostname>/health`. Logs: `ssh ubuntu@<server-ip> journalct
 |---|---|
 | `setup.sh` | One-time server setup: Node 24, pnpm, Caddy, swap, firewall, build, systemd services |
 | `ship.sh` | Copies the code, `.env` and keys from your computer and restarts |
-| `airlock-worker.service`, `airlock-bot.service` | systemd units, restart on failure and on boot |
+| `airloft-worker.service`, `airloft-bot.service` | systemd units, restart on failure and on boot |
 | `Caddyfile` | HTTPS reverse proxy to the worker, keeps the live log (SSE) streaming |
